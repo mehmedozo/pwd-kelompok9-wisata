@@ -3,6 +3,7 @@
 <html lang="id">
 <head>
     <title>Hapus Data</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
