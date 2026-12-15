@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,7 +10,6 @@
     <p></p>
 </body>
 </html>
-=======
 
 <!DOCTYPE html>
 <html lang="id">
@@ -49,4 +47,3 @@
 
 </body>
 </html>
->>>>>>> 7a3cd37 (menambah file)
