@@ -1,4 +1,4 @@
-CREATE DATABASE db_pemesanan_wisata;
+CREATE DATABASE IF NOT EXISTS db_pemesanan_wisata;
 
 USE db_pemesanan_wisata;
 
@@ -9,18 +9,6 @@ CREATE TABLE users (
     password VARCHAR(255) NOT NULL,
     no_telepon VARCHAR(20),
     role ENUM('admin', 'pengguna') DEFAULT 'pengguna'
-) ENGINE=InnoDB;
-
-CREATE TABLE wisata (
-    id_wisata INT AUTO_INCREMENT PRIMARY KEY,
-    nama_wisata VARCHAR(150) NOT NULL,
-    kategori VARCHAR(100) NOT NULL,
-    lokasi TEXT,
-    deskripsi TEXT,
-    jam_buka TIME,
-    jam_tutup TIME,
-    foto VARCHAR(255),
-    status ENUM('aktif', 'nonaktif') DEFAULT 'aktif'
 ) ENGINE=InnoDB;
 
 CREATE TABLE wisata (
