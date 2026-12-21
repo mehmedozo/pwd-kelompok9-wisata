@@ -213,33 +213,78 @@
 
         <!-- SERVICES -->
         <section id="services">
-            <h2>Our Services</h2>
+            <h2>Layanan Kami</h2>
 
             <article>
-                <h3>Trusted Trips</h3>
-                <p>Safe, secure and reliable travel.</p>
+                <h3>Perjalanan Terpercaya</h3>
+                <p>Perjalanan yang aman, terjamin, dan dapat diandalkan.</p>
             </article>
 
             <article>
-                <h3>Best Price</h3>
-                <p>Great value for your money.</p>
+                <h3>harga Terbaik</h3>
+                <p>Sangat sepadan dengan uang yang Anda keluarkan.</p>
             </article>
 
             <article>
-                <h3>Expert Guides</h3>
-                <p>Local experts, real experiences.</p>
+                <h3>Panduan Ahli</h3>
+                <p>Pakar lokal, pengalaman nyata.</p>
             </article>
 
             <article>
-                <h3>24/7 Support</h3>
-                <p>We're here whenever you need us.</p>
+                <h3>Dukungan 24/7</h3>
+                <p>Kami ada di sini kapan pun Anda membutuhkan kami.</p>
             </article>
 
             <article>
-                <h3>Sustainable Travel</h3>
-                <p>Better for you, better for the planet.</p>
+                <h3>Perjalanan Berkelanjutan</h3>
+                <p>Lebih baik untuk Anda, lebih baik untuk planet ini.</p>
             </article>
-        </section>
+        </section>      
+            <form action="">
+                <label for=""><h1>Pilih Destinasi & Tipe Tiket</h1></label>
+                <select name="destinasi" id="">
+                    <label for="">Destinasi/Objek Wisata</label>
+                    <option value="pil">pilih Destinasi </option>
+                    <option value="prmb">Candi Prambanan, Yogyakarta</option>
+                    <option value="brb">Candi Borobudhur, Magelang</option>
+                    <option value="dntb">Danau Toba, Sumatera Utara</option>
+                    <option value="lwsw">Lawang Sewu, Semarang</option>
+                </select>
+
+                <label for="">Tanggal Kedatangan</label>
+                <input type="date" name="datang" id="datang"><br><br>
+
+                <label for="">Pilih Beberapa Jenis Tiket</label><br><br>
+                <select name="pilijenistiket" id="">
+                    <label for="">Pilih Jenis Tiket</label><br>
+                    <option value="">Pilih Jenis Tiket</option>
+                    <option value="">Standar</option>
+                    <option value="">Khusus Pelajar</option>
+                    <option value="">VIP</option><br><br>
+                </select><br><br>
+                <label for="">Jumlah Tiket yang ingin dibeli</label><br><br>
+                <button type="button" id="minus">-</button>
+                <input type="number" id="kurangtambah" value="1" min="0" max="99">
+                <button type="button" id="plus">+</button>
+                <br><br>
+
+                <button type="submit">pesan</button>
+
+            </form><br><br>
+
+            <form action="">
+                <h1>Checkout dan Pembayaran</h1>
+
+                <label for="">Nama Wisatawan Utama</label>
+                <input type="text" name="wisatawan" placeholder="Masukkan nama anda">
+                <label for="">Email Anda</label>
+                <input type="email" name="email" placeholder="Masukkan Email Valid"><br><br>
+
+                <label for="">Pilih Metode Pembayaran</label>
+                <input type="">
+            </form>
+
+            
 
         <hr>
 
