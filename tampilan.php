@@ -212,95 +212,127 @@
         <hr>
 
         <!-- SERVICES -->
-        <main class="booking-container">
-        <article class="card">
-            <span class="eyebrow">Step 1 • Pemesanan Tiket Online</span>
-            <h2>Pilih Destinasi &amp; Tipe Tiket</h2>
+<section id="services" class="layanan">
+    <h2>Layanan Kami</h2>
 
-        <form action="" method="post">
-            <fieldset class="form-row">
-                <p>
-                    <label for="destinasi">Destinasi / Objek Wisata</label>
-                    <select id="destinasi" name="destinasi">
-                        <option value="">Pilih Destinasi</option>
-                        <option value="prmb">Candi Prambanan, Yogyakarta</option>
-                        <option value="brb">Candi Borobudur, Magelang</option>
-                        <option value="dntb">Danau Toba, Sumatera Utara</option>
-                        <option value="lwsw">Lawang Sewu, Semarang</option>
-                    </select>
-                </p>
+    <article>
+        <h3>Perjalanan Terpercaya</h3>
+        <p>Perjalanan yang aman, terjamin, dan dapat diandalkan.</p>
+    </article>
 
-                <p>
-                    <label for="datang">Tanggal Kedatangan</label>
-                        <input type="date" id="datang" name="datang">
-                </p>
-            </fieldset>
+    <article>
+        <h3>harga Terbaik</h3>
+        <p>Sangat sepadan dengan uang yang Anda keluarkan.</p>
+    </article>
 
-            <fieldset>
-                <legend>Pilih Tipe &amp; Jumlah Tiket</legend>
-                    <ul class="ticket-list">
-                        <li>
-                        <select name="" id="">
-                            <option value="stdr">Tiket Standar</option>
-                            <option value="">Tiket Khusus Anak-anak</option>
-                            <option value="">Tiket VIP</option>
-                            <option value="">Paket Keluarga (2 Orang Dewasa dan 2 Anak-anak)</option>
-                        </select><br><br>
-                        <Label>Jumlah tiket yang dipesan</Label><br><br>
-                        <menu class="qty-control">
-                            <button type="button" data-action="minus" data-target="qty-standar">-</button>
-                            <output id="qty-standar">1</output>
-                        <button type="button" data-action="plus" data-target="qty-standar">+</button>
-                        </menu>
-                        </li>
-                    </ul>
-                </fieldset>
-            </form>
-        </article>
+    <article>
+        <h3>Panduan Ahli</h3>
+        <p>Pakar lokal, pengalaman nyata.</p>
+    </article>
 
-        <article class="card">
-            <span class="eyebrow">Step 2 • Pembayaran Tiket</span>
-            <h2>Checkout dan Pembayaran</h2>
+    <article>
+        <h3>Dukungan 24/7</h3>
+        <p>Kami ada di sini kapan pun Anda membutuhkan kami.</p>
+    </article>
 
-            <form action="" method="post">
-        <fieldset>
-            <p>
-                <label for="wisatawan">Nama Wisatawan Utama</label>
-                <input type="text" id="wisatawan" name="wisatawan" placeholder="Masukkan nama Anda">
-            </p>
-            <p>
-                <label for="email">Email Anda</label>
-                <input type="email" id="email" name="email" placeholder="Masukkan email valid">
-            </p>
-        </fieldset>
+    <article>
+        <h3>Perjalanan Berkelanjutan</h3>
+        <p>Lebih baik untuk Anda, lebih baik untuk planet ini.</p>
+    </article>
+    </section>
 
-        <fieldset class="payment-methods">
+    <!-- Bagian Booking tiket dan checkout -->
+<section id="booking" class="form-grid">
+    <form action="" method="post" class="kotak-form">
+        <h2>Pilih Destinasi &amp; Tipe Tiket</h2>
+
+        <label for="destinasi">Destinasi / Objek Wisata</label>
+        <select name="destinasi" id="destinasi">
+            <label for="">Destinasi/Objek Wisata</label>
+            <option value="pil">pilih Destinasi </option>
+            <option value="prmb">Candi Prambanan, Yogyakarta</option>
+            <option value="brb">Candi Borobudhur, Magelang</option>
+            <option value="dntb">Danau Toba, Sumatera Utara</option>
+            <option value="lwsw">Lawang Sewu, Semarang</option>
+        </select>
+
+        <label for="datanf">Tanggal Kedatangan</label>
+        <input type="date" name="datang" id="datang">
+
+        <label for="pilihjenistiket">Pilih Beberapa Jenis Tiket</label>
+        <select name="pilijenistiket" id="pilijenistiket">
+            <label for="">Pilih Jenis Tiket</label>
+            <option value="plh">Pilih Jenis Tiket</option>
+            <option value="std">Standar</option>
+            <option value="pelajar">Khusus Pelajar</option>
+            <option value="vip">VIP</option>
+        </select>
+
+        <label for="kurangtambah">Jumlah Tiket yang ingin dibeli</label>
+        <menu class="kurangtambah">
+            <button type="button" id="kurang">-</button>
+            <input type="number" id="kurangtambah" name="jumlah" value="1" min="0" max="99">
+            <button type="button" id="tambah">+</button>
+        </menu>
+
+        <button type="submit" class="aksi">Pesan</button>
+
+    </form>
+
+    <form action="" method="post" class="kotak-form">
+        <h2>Checkout dan Pembayaran</h2>
+
+        <label for="wisatawan">Nama Wisatawan Utama</label>
+        <input type="text" name="wisatawan" id="wisatawan" placeholder="Masukkan nama anda">
+
+        <label for="email">Email Anda</label>
+        <input type="email" name="email" id="email" placeholder="Masukkan Email Valid"><br><br>
+
+        <fieldset class="metode-bayar">
             <legend>Pilih Metode Pembayaran</legend>
-            <label class="method-option">
-                <input type="radio" name="metode" value="card" checked>
-            <span>Card</span>
+            <label for="">
+                <input type="radio" name="metode" value="kartu" checked>Kartu
             </label>
-            <label class="method-option">
-                <input type="radio" name="metode" value="ewallet">
-          <span>E-Wallet</span>
+            <label for="">
+                <input type="radio" name="metode" value="ewallet">E-Wallet
             </label>
-            <label class="method-option">
-                <input type="radio" name="metode" value="transfer">
-            <span>Transfer</span>
+            <label for="">
+                <input type="radio" name="metode" value="transfer">Transfer
+            </label>
+            <label for="">
+                <input type="radio" name="metode" value="qris">QR
             </label>
         </fieldset>
+        <dl class="ringkasan-bayar">
+            <dt>Biaya Layanan</dt>
+            <dd>$5</dd>
+            <dt class="total-baris">Total Pembayaran</dt>
+            <dd class="total-baris">$40</dd>
+        </dl>
 
-            <dl class="payment-summary">
-                <dt>Subtotal Tiket</dt>
-                <dd id="subtotal">Rp0</dd>
-                <dt class="total-label">Total Pembayaran</dt>
-                <dd class="total-price" id="total">Rp0</dd>
-            </dl>
+        <button type="submit" class="aksi">Bayar &amp; Terbitkan E-Ticket</button>
+    </form>
 
-        <button type="submit" class="btn-submit">Bayar &amp; Terbitkan E-Ticket</button>
-        </form>
-        </article>
-        </main>
+    <article class="kartu-qr">
+        <header>
+            <h3>Instant E-Ticket &amp; QR Pass</h3>
+            <span class="badge-qr">Valid for Mobile Scan</span>
+        </header>
+
+        <figure>
+            <img src="img/qrcode.svg" alt="QR Code E-Ticket">
+            <figcaption>WND-2026-8492</figcaption>
+        </figure>
+
+        <dl>
+            <dt>Destinasi</dt>
+            <dd>Candi Prambanan, Yogyakarta</dd>
+            <dt>Pengiriman</dt>
+            <dd>Instant Email &amp; WhatsApp</dd>
+        </dl>
+    </article>
+</section>
+
 
 
         <hr>
@@ -367,7 +399,7 @@
         <p>&copy; 2025 Wanderly. All rights reserved.</p>
 
     </footer>
-
+    <script src="js/script.js"></script>
 </body>
 </html>
 >>>>>>> b29cc855a3036cb46da302183ea12dfa5e54a555
