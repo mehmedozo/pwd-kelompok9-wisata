@@ -35,7 +35,7 @@
             flex-direction: column;
             justify-content: space-between;
             background-color: #123c3a;
-            background-image: url(gambar/labuan_bajo.jpeg);
+            background-image: url(../gambar/labuan_bajo.jpeg);
             background-size: cover;
             background-position: center;
         }
