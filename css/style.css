@@ -1,4 +1,4 @@
-        * {
+* {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -21,7 +21,7 @@
             min-height: 540px;
             background-color: white;
             border-radius: 20px;
-            box-shadow: 0 10px 30px grey;
+            box-shadow: 0 10px 30px black;
             display: flex;
             overflow: hidden;
             

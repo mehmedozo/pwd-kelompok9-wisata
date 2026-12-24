@@ -1,4 +1,4 @@
-CREATE DATABASE db_pemesanan_wisata;
+CREATE DATABASE IF NOT EXISTS db_pemesanan_wisata;
 
 USE db_pemesanan_wisata;
 
