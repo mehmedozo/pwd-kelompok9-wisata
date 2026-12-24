@@ -1,0 +1,179 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: sans-serif;
+            background-color: #f4f5f0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: #0d2d2a;
+        }
+
+        .kartu {
+            width: 100%;
+            max-width: 1000px;
+            min-height: 540px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px grey;
+            display: flex;
+            overflow: hidden;
+            
+        }
+
+        .kiri {
+            width: 42%;
+            padding: 35px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: #123c3a;
+            background-image: url(gambar/labuan_bajo.jpeg);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .teks-bawah {
+            margin-top: auto;
+        }
+
+        .label-kecil {
+            font-size: 11px;
+            font-weight: 700;
+            color: #96e652;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .judul-sambutan {
+            font-family: serif;
+            font-size: 26px;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .kata-hijau {
+            color: #96e652;
+            font-style: italic;
+        }
+
+        .deskripsi {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #dddddd;
+            max-width: 280px;
+        }
+
+        .kanan {
+            width: 58%;
+            padding: 50px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .judul-login {
+            font-family: serif;
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .subjudul {
+            font-size: 13px;
+            color: #4f625f;
+            margin-bottom: 25px;
+        }
+
+        .kelompok-input {
+            margin-bottom: 18px;
+        }
+
+        .label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .kotak-input {
+            width: 100%;
+            height: 44px;
+            padding: 0 14px;
+            background-color: #f4f5f0;
+            border: 1px solid #dcded8;
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: sans-serif;
+            color: #0d2d2a;
+        }
+
+        .kotak-input:focus {
+            outline: none;
+            border-color: #84d444;
+        }
+
+        .tombol {
+            width: 100%;
+            height: 46px;
+            background-color: #96e655;
+            border: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 700; 
+            color: #0d2d2a;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .tombol:hover {
+            background-color: #84d448;
+        }
+        
+        .garis {
+            border: none;
+            border-top: 1px solid #e5e5e5;
+            margin: 25px 0 18px;
+        }
+
+        .teks-daftar {
+            font-size: 12px;
+            color: #4f625f;
+            text-align: center;
+        }
+
+        .tautan {
+            color: #3c8d24;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 800px) {
+            .kartu {
+                flex-direction: column;
+                max-width: 450px;
+            }
+
+            .kiri {
+                width: 100%;
+                min-height: 200px;
+                padding: 25px;
+            }
+
+            .kanan {
+                width: 100%;
+                padding: 30px 25px;
+            }
+        }
