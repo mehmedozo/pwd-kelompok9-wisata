@@ -1,4 +1,5 @@
-//Services
+//Fitur Services
+
 const btnKurang = document.getElementById('kurang');
 const btnTambah = document.getElementById('tambah');
 const inputJumlah = document.getElementById('kurangtambah');
