@@ -65,7 +65,7 @@ session_start();
                 </div>
 
                 <!-- Tombol Register -->
-                <button type="submit" class="tombol">Register</button>
+                <button type="submit" class="tombol" name="register">Register</button>
             </form>
 
             <hr class="garis">

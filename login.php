@@ -1,3 +1,7 @@
+<?php 
+session_start();
+require_once "koneksi.php";
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,6 +28,12 @@
             <h1 class="judul-login">Login</h1>
             <p class="subjudul">Masukkan Username dan Password Kamu</p>
 
+            <?php if(isset($_SESSION["login_error"])) { ?>
+                <div class="notif error">
+                    <?php echo $_SESSION["login_error"]; ?>
+                </div>
+            <?php } ?>
+
             <form action="proses_login.php" method="post">
                 <!-- Username -->
                 <div class="kelompok-input">
@@ -38,7 +48,7 @@
                 </div>
 
                 <!-- Tombol Login -->
-                <button type="submit" class="tombol">Login</button>
+                <button type="submit" class="tombol" name="login">Login</button>
             </form>
 
             <hr class="garis">
