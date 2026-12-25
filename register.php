@@ -23,18 +23,35 @@
         <div class="form">
             <h1 class="judul-login">Register</h1>
             <p class="subjudul">Buat Akun Baru</p>
-
             <form action="proses_register.php" method="post">
+                <!--- Nama -->
+                <div class="kelompok-input">
+                    <label for="username" class="label">Nama</label>
+                    <input type="text" name="nama" id="username" class="kotak-input" placeholder="Masukkan Nama Kamu">
+                </div>
+
                 <!-- Username -->
                 <div class="kelompok-input">
                     <label for="username" class="label">Username</label>
-                    <input type="text" id="username" class="kotak-input" placeholder="Masukkan Username Kamu">
+                    <input type="text" name="username" id="username" class="kotak-input" placeholder="Masukkan Username Kamu">
+                </div>
+                
+                <!--Email-->
+                <div class="kelompok-input">
+                    <label for="email" class="label">Email</label>
+                    <input type="email" name="email" id="email" class="kotak-input" placeholder="Masukkan Email Kamu">
                 </div>
 
                 <!-- Password-->
                 <div class="kelompok-input">
                     <label for="password" class="label">Password</label>
-                    <input type="password" id="password" class="kotak-input" placeholder="Masukkan Password Kamu">
+                    <input type="password" name="password" id="password" class="kotak-input" placeholder="Masukkan Password Kamu">
+                </div>
+
+                <!-- No Telepon -->
+                <div class="kelompok-input">
+                    <label for="no_telepon" class="label">No Telepon</label>
+                    <input type="text" name="no_telepon" id="no_telepon" class="kotak-input" placeholder="Masukkan No Telepon Kamu">
                 </div>
 
                 <!-- Tombol Register -->
