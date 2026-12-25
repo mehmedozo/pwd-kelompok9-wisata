@@ -6,10 +6,10 @@
     <title>Login</title>
     <link rel="stylesheet" href="CSS/style.css">
 </head>
-<body>
+<body class="body-register-login">
     <main class="kartu">
 
-    <section class="kiri">
+    <section class="kiri-login">
 
         <div class="teks-bawah">
             <span class="label-kecil">SELAMAT DATANG</span>

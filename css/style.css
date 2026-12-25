@@ -4,7 +4,8 @@
             box-sizing: border-box;
         }
 
-        body {
+        /* Style Register & Login*/
+        .body-register-login {
             font-family: sans-serif;
             background-color: #f4f5f0;
             min-height: 100vh;
@@ -27,7 +28,7 @@
             
         }
 
-        .kiri {
+        .kiri-login {
             width: 42%;
             padding: 35px;
             color: white;
@@ -39,6 +40,20 @@
             background-size: cover;
             background-position: center;
         }
+
+        .kiri-register {
+            width: 42%;
+            padding: 35px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: #123c3a;
+            background-image: url(../gambar/bali.jpeg);
+            background-size: cover;
+            background-position: center;
+        }
+
 
         .teks-bawah {
             margin-top: auto;
@@ -166,7 +181,7 @@
                 max-width: 450px;
             }
 
-            .kiri {
+            .kiri-login, .kiri-register {
                 width: 100%;
                 min-height: 200px;
                 padding: 25px;
