@@ -28,13 +28,13 @@
                 <!-- Username -->
                 <div class="kelompok-input">
                     <label for="username" class="label">Username</label>
-                    <input type="text" id="username" class="kotak-input" placeholder="Masukkan Username Kamu">
+                    <input type="text" name="username" id="username" class="kotak-input" placeholder="Masukkan Username Kamu">
                 </div>
 
                 <!-- Password-->
                 <div class="kelompok-input">
                     <label for="password" class="label">Password</label>
-                    <input type="password" id="password" class="kotak-input" placeholder="Masukkan Password Kamu">
+                    <input type="password" name="password" id="password" class="kotak-input" placeholder="Masukkan Password Kamu">
                 </div>
 
                 <!-- Tombol Login -->
