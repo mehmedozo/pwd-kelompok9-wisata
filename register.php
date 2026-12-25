@@ -1,3 +1,6 @@
+<?php 
+session_start();
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,7 +17,7 @@
         <div class="teks-bawah">
             <span class="label-kecil">SELAMAT DATANG</span>
             <h2 class="judul-sambutan">
-                <p>Kunjungi <span class="kata-hijau">Wisata</span> Impianmu</p>
+                Kunjungi <span class="kata-hijau">Wisata</span> Impianmu
             </h2>
         </div>
     </section>
@@ -23,11 +26,18 @@
         <div class="form">
             <h1 class="judul-login">Register</h1>
             <p class="subjudul">Buat Akun Baru</p>
+
+            <?php if(isset($_SESSION["notif"])) : ?>
+                <div class="notif <?php echo $_SESSION["notif"]["tipe"]; ?>">
+                    <?php echo $_SESSION["notif"]["pesan"]; ?>
+                </div>
+            <?php unset($_SESSION["notif"]); endif; ?>
+
             <form action="proses_register.php" method="post">
                 <!--- Nama -->
                 <div class="kelompok-input">
-                    <label for="username" class="label">Nama</label>
-                    <input type="text" name="nama" id="username" class="kotak-input" placeholder="Masukkan Nama Kamu">
+                    <label for="nama" class="label">Nama</label>
+                    <input type="text" name="nama" id="nama" class="kotak-input" placeholder="Masukkan Nama Kamu">
                 </div>
 
                 <!-- Username -->
