@@ -6,12 +6,12 @@ if($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST["register"])) {
     exit;
 }
 
-require_once "koneksi.php";
+
 
 $nama = isset($_POST['nama']) ? trim($_POST['nama']) : '';
 $username = isset($_POST['username']) ? trim($_POST['username']) : '';
 $email = isset($_POST['email']) ? trim($_POST['email']) : '';
-$password = isset($_POST['password']) ? trim($_POST['password']) : '';
+$password = isset($_POST['password']) ? $_POST['password'] : '';
 $no_telepon = isset($_POST['no_telepon']) ? trim($_POST['no_telepon']) : '';
 
 $errors = [];

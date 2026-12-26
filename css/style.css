@@ -1,218 +1,463 @@
-        /*Style untuk semua fitur*/
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+/* ================= Semua fitur ==================*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        /*Notifikasi*/
-        .notif {
-            padding: 12px 16px;           
-            margin-bottom: 16px;          
-            border-radius: 8px;          
-            font-size: 14px;              
-            line-height: 1.5;             
-            border: 1px solid;            
-        }
+a {
+    text-decoration: none;
+    color: inherit;
+}
 
-        .notif.sukses {
-            background-color: #eaf9e6;    
-            color: #1b6b1b;               
-            border-color: #a4e85a;        
-        }
-    
-        .notif.error {
-            background-color: #fdecea;    
-            color: #b71c1c;               
-            border-color: #f5a5a5;        
-        }
-
-        /* Style Register & Login*/
-        .body-register-login {
-            font-family: sans-serif;
-            background-color: #f4f5f0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            color: #0d2d2a;
-        }
-
-        .kartu {
-            width: 100%;
-            max-width: 1000px;
-            min-height: 540px;
-            background-color: white;
-            border-radius: 20px;
-            box-shadow: 0 2px 5px black;
-            display: flex;
-            overflow: hidden;
-            
-        }
-
-        .kiri-login {
-            width: 42%;
-            padding: 35px;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            background-color: #123c3a;
-            background-image: url(../gambar/labuan_bajo.jpeg);
-            background-size: cover;
-            background-position: center;
-        }
-
-        .kiri-register {
-            width: 42%;
-            padding: 35px;
-            color: white;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            background-color: #123c3a;
-            background-image: url(../gambar/bali.jpeg);
-            background-size: cover;
-            background-position: center;
-        }
+ul {
+    list-style: none;
+}
 
 
-        .teks-bawah {
-            margin-top: auto;
-        }
+/* ================= NOTIFIKASI (LOGIN & REGISTER) ================= */
+.notif {
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    border: 1px solid;
+}
 
-        .label-kecil {
-            font-size: 20px;
-            font-weight: bold;
-            color: #96e652;
-            display: block;
-            margin-bottom: 8px;
-        }
+.notif.sukses {
+    background-color: #eaf9e6;
+    color: #1b6b1b;
+    border-color: #a4e85a;
+}
 
-        .judul-sambutan {
-            font-family: serif;
-            font-size: 26px;
-            margin-bottom: 12px;
-            line-height: 1.3;
-        }
+.notif.error {
+    background-color: #fdecea;
+    color: #b71c1c;
+    border-color: #f5a5a5;
+}
 
-        .kata-hijau {
-            color: #96e652;
-            font-style: italic;
-        }
 
-        .deskripsi {
-            font-size: 12px;
-            line-height: 1.6;
-            color: #dddddd;
-            max-width: 280px;
-        }
+/* ================= GAYA BERANDA ================= */
+body {
+    font-family: sans-serif;
+    background-color: #05242b;
+    color: #ffffff;
+    line-height: 1.5;
+}
 
-        .kanan {
-            width: 58%;
-            padding: 50px 60px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
+.kontainer {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
 
-        .form {
-            width: 100%;
-            max-width: 400px;
-            margin: 0 auto;
-        }
+.tombol-utama {
+    display: inline-block;
+    background-color: #a3e678;
+    color: #05242b;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px 22px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+}
 
-        .judul-login {
-            font-family: serif;
-            font-size: 34px;
-            margin-bottom: 8px;
-        }
+.tombol-utama:hover {
+    background-color: #92d966;
+}
 
-        .subjudul {
-            font-size: 13px;
-            color: #4f625f;
-            margin-bottom: 25px;
-        }
+.tombol-garis {
+    display: inline-block;
+    background-color: transparent;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 9px 18px;
+    border-radius: 30px;
+    border: 1px solid #ffffff;
+    cursor: pointer;
+}
 
-        .kelompok-input {
-            margin-bottom: 18px;
-        }
+.label-kecil {
+    display: block;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #a3e678;
+    margin-bottom: 8px;
+}
 
-        .label {
-            display: block;
-            font-size: 12px;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
+.hero {
+    background-color: #08353f;
+    background-image: url(../gambar/candi_prambanan.jpeg);
+    background-size: cover;
+    background-position: center;
+    padding-bottom: 80px;
+}
 
-        .kotak-input {
-            width: 100%;
-            height: 44px;
-            padding: 0 14px;
-            background-color: #f4f5f0;
-            border: 1px solid #dcded8;
-            border-radius: 6px;
-            font-size: 13px;
-            font-family: sans-serif;
-            color: #0d2d2a;
-        }
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+}
 
-        .kotak-input:focus {
-            outline: none;
-            border-color: #84d444;
-        }
+.menu {
+    display: flex;
+    gap: 20px;
+    font-size: 14px;
+}
 
-        .tombol {
-            width: 100%;
-            height: 46px;
-            background-color: #96e655;
-            border: none;
-            border-radius: 25px;
-            font-size: 14px;
-            font-weight: 700; 
-            color: #0d2d2a;
-            cursor: pointer;
-            margin-top: 8px;
-        }
+.menu a:hover,
+.menu a.aktif {
+    color: #a3e678;
+}
 
-        .tombol:hover {
-            background-color: #84d448;
-        }
-        
-        .garis {
-            border: none;
-            border-top: 1px solid #e5e5e5;
-            margin: 25px 0 18px;
-        }
+.teks-hero {
+    max-width: 480px;
+    margin-top: 70px;
+}
 
-        .teks-daftar {
-            font-size: 12px;
-            color: #4f625f;
-            text-align: center;
-        }
+.judul-hero {
+    font-family: sans-serif;
+    font-size: 48px;
+    line-height: 1.15;
+    margin-bottom: 16px;
+}
 
-        .tautan {
-            color: #3c8d24;
-            font-weight: 700;
-            text-decoration: underline;
-        }
+.miring-hijau {
+    font-style: italic;
+    color: #a3e678;
+    display: block;
+}
 
-        @media (max-width: 800px) {
-            .kartu {
-                flex-direction: column;
-                max-width: 450px;
-            }
+.paragraf-hero {
+    font-size: 14px;
+    color: #dddddd;
+    margin-bottom: 24px;
+    max-width: 360px;
+}
 
-            .kiri-login, .kiri-register {
-                width: 100%;
-                min-height: 200px;
-                padding: 25px;
-            }
+.bagian-destinasi {
+    background-color: #05242b;
+    padding: 60px 0;
+}
 
-            .kanan {
-                width: 100%;
-                padding: 30px 25px;
-            }
-        }
+.kepala-bagian {
+    text-align: center;
+    margin-bottom: 35px;
+}
 
+.judul-bagian {
+    font-family: sans-serif;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.baris-kartu {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.kartu-destinasi {
+    height: 280px;
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-size: cover;
+    background-position: center;
+    background-color: #333;
+    position: relative;
+    overflow: hidden;
+}
+
+.nama-tempat {
+    font-family: sans-serif;
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.ket-destinasi {
+    font-size: 12px;
+    font-weight: bold;
+    color: #dddddd;
+}
+
+.latar-bali {
+    background-image: url(../gambar/bali.jpeg);
+}
+
+.labuan-bajo {
+    background-image: url(../gambar/labuan_bajo.jpeg);
+}
+
+.latar-borobudur {
+    background-image: url(../gambar/candi_borobudur.jpeg);
+}
+
+.latar-sewu {
+    background-image: url(../gambar/lawang_sewu.jpeg);
+}
+
+.bagian-kategori {
+    background-color: #f5f5ef;
+    color: #05242b;
+    padding: 60px 0;
+}
+
+.footer {
+    background-color: #05242b;
+    padding: 50px 0 20px;
+    font-size: 12px;
+    color: #cccccc;
+}
+
+.baris-footer {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #1e4b54;
+}
+
+.judul-kolom {
+    color: #ffffff;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.daftar-footer li {
+    margin-bottom: 6px;
+}
+
+.daftar-footer a:hover {
+    color: #a3e678;
+}
+
+.hak-cipta {
+    text-align: center;
+    padding-top: 18px;
+    font-size: 12px;
+    color: #888888;
+}
+
+
+/* ================= GAYA LOGIN & REGISTER ================= */
+.body-register-login {
+    font-family: sans-serif;
+    background-color: #f4f5f0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #0d2d2a;
+}
+
+.kartu {
+    width: 100%;
+    max-width: 1000px;
+    min-height: 540px;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 2px 5px black;
+    display: flex;
+    overflow: hidden;
+}
+
+.kiri-login {
+    width: 42%;
+    padding: 35px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #123c3a;
+    background-image: url(../gambar/labuan_bajo.jpeg);
+    background-size: cover;
+    background-position: center;
+}
+
+.kiri-register {
+    width: 42%;
+    padding: 35px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #123c3a;
+    background-image: url(../gambar/bali.jpeg);
+    background-size: cover;
+    background-position: center;
+}
+
+.teks-bawah {
+    margin-top: auto;
+}
+
+/* Khusus label di halaman login/register agar tidak bentrok dengan beranda */
+.body-register-login .label-kecil {
+    font-size: 20px;
+    font-weight: bold;
+    color: #96e652;
+    display: block;
+    margin-bottom: 8px;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.judul-sambutan {
+    font-family: serif;
+    font-size: 26px;
+    margin-bottom: 12px;
+    line-height: 1.3;
+}
+
+.kata-hijau {
+    color: #96e652;
+    font-style: italic;
+}
+
+.deskripsi {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #dddddd;
+    max-width: 280px;
+}
+
+.kanan {
+    width: 58%;
+    padding: 50px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.judul-login {
+    font-family: serif;
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.subjudul {
+    font-size: 13px;
+    color: #4f625f;
+    margin-bottom: 25px;
+}
+
+.kelompok-input {
+    margin-bottom: 18px;
+}
+
+.label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.kotak-input {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px;
+    background-color: #f4f5f0;
+    border: 1px solid #dcded8;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: sans-serif;
+    color: #0d2d2a;
+}
+
+.kotak-input:focus {
+    outline: none;
+    border-color: #84d444;
+}
+
+.tombol {
+    width: 100%;
+    height: 46px;
+    background-color: #96e655;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0d2d2a;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.tombol:hover {
+    background-color: #84d448;
+}
+
+.garis {
+    border: none;
+    border-top: 1px solid #e5e5e5;
+    margin: 25px 0 18px;
+}
+
+.teks-daftar {
+    font-size: 12px;
+    color: #4f625f;
+    text-align: center;
+}
+
+.tautan {
+    color: #3c8d24;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+
+/* ================= RESPONSIF (HP / TABLET) ================= */
+@media (max-width: 900px) {
+    .menu {
+        display: none;
+    }
+
+    .baris-kartu {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 800px) {
+    .kartu {
+        flex-direction: column;
+        max-width: 450px;
+    }
+
+    .kiri-login,
+    .kiri-register {
+        width: 100%;
+        min-height: 200px;
+        padding: 25px;
+    }
+
+    .kanan {
+        width: 100%;
+        padding: 30px 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .judul-hero {
+        font-size: 36px;
+    }
+
+    .baris-kartu {
+        grid-template-columns: 1fr;
+    }
+}
