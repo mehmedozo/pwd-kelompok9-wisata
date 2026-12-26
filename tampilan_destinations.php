@@ -30,6 +30,7 @@
         <a href="#jelajah" class="text-white-80 hover:text-lime transition-colors py-2">Layanan</a>
         <a href="#jelajah" class="text-white-80 hover:text-lime transition-colors py-2">Kategori</a>
         <a href="#ide-liburan" class="text-white-80 hover:text-lime transition-colors py-2">Ide liburan</a>
+        <a href="lihat_destinasi.php" class="text-white-80 hover:text-lime transition-colors py-2">Kelola Wisata</a>
         <a href="#kontak" class="text-white-80 hover:text-lime transition-colors py-2">Kontak</a>
       </nav>
 
@@ -59,6 +60,7 @@
       <a href="#jelajah" class="tautan-ponsel block px-3 py-2 rounded-md text-white-80 hover:bg-white-5 hover:text-lime">Layanan</a>
       <a href="#jelajah" class="tautan-ponsel block px-3 py-2 rounded-md text-white-80 hover:bg-white-5 hover:text-lime">Kategori</a>
       <a href="#ide-liburan" class="tautan-ponsel block px-3 py-2 rounded-md text-white-80 hover:bg-white-5 hover:text-lime">Ide liburan</a>
+      <a href="lihat_destinasi.php" class="tautan-ponsel block px-3 py-2 rounded-md text-white-80 hover:bg-white-5 hover:text-lime">Kelola Wisata</a>
       <a href="#kontak" class="tautan-ponsel block px-3 py-2 rounded-md text-white-80 hover:bg-white-5 hover:text-lime">Kontak</a>
       <button id="rencana-ponsel" type="button" class="w-full mt-2 bg-lime text-forest font-semibold py-2.5 rounded-full">Rencanakan kunjungan</button>
     </div>

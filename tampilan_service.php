@@ -1,6 +1,3 @@
-<<<<<<< HEAD
-=======
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -399,7 +396,5 @@
         <p>&copy; 2025 Wanderly. All rights reserved.</p>
 
     </footer>
-    <script src="js/script.js"></script>
 </body>
 </html>
->>>>>>> b29cc855a3036cb46da302183ea12dfa5e54a555
