@@ -78,7 +78,7 @@ if ($koneksi && $id > 0) {
           <span class="block text-[9px] font-semibold tracking-[0.22em] text-lime uppercase mt-1">Edit Destinasi</span>
         </div>
       </a>
-      <a href="lihat_destinations.php" class="tombol-alt">&larr; Kembali ke Daftar</a>
+      <a href="lihat_destinasi.php" class="tombol-alt">&larr; Kembali ke Daftar</a>
     </div>
   </header>
 
@@ -87,7 +87,7 @@ if ($koneksi && $id > 0) {
       <?php if (!$wisata): ?>
         <h1 class="font-serif text-2xl font-semibold text-ink mb-2">Destinasi tidak ditemukan</h1>
         <p class="text-sm text-muted mb-6">Pastikan koneksi database aktif dan ID destinasi valid.</p>
-        <a href="lihat_destinations.php" class="tombol-utama">Kembali ke Daftar</a>
+        <a href="lihat_destinasi.php" class="tombol-utama">Kembali ke Daftar</a>
       <?php else: ?>
         <p class="text-xs font-semibold tracking-[0.2em] text-green-700 uppercase mb-1">PERBARUI WISATA</p>
         <h1 class="font-serif text-3xl font-semibold text-ink mb-6">Edit Destinasi</h1>

@@ -55,7 +55,7 @@ if ($koneksi && $id > 0) {
           <span class="block text-[9px] font-semibold tracking-[0.22em] text-lime uppercase mt-1">Detail Destinasi</span>
         </div>
       </a>
-      <a href="lihat_destinations.php" class="tombol-alt">&larr; Kembali ke Daftar</a>
+      <a href="lihat_destinasi.php" class="tombol-alt">&larr; Kembali ke Daftar</a>
     </div>
   </header>
 
@@ -64,7 +64,7 @@ if ($koneksi && $id > 0) {
       <div class="bg-white border border-subtle rounded-xl p-8 text-center">
         <h1 class="font-serif text-2xl font-semibold text-ink mb-2">Destinasi tidak ditemukan</h1>
         <p class="text-sm text-muted mb-6">Data wisata dengan ID tersebut tidak tersedia.</p>
-        <a href="lihat_destinations.php" class="tombol-utama">Kembali ke Daftar</a>
+        <a href="lihat_destinasi.php" class="tombol-utama">Kembali ke Daftar</a>
       </div>
     <?php else: ?>
       <article class="bg-white border border-subtle rounded-xl overflow-hidden shadow-sm">
