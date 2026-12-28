@@ -9,22 +9,15 @@
 
 <body>
 
-    <!-- HEADER -->
-    <header>
-        <h1>Wanderly</h1>
-        <p>TRAVEL & TOURS</p>
-
-        <!-- NAVIGASI -->
-        <nav>
-            <a href="#home">Home</a> |
-            <a href="#destinations">Destinations</a> |
-            <a href="#about">About</a> |
-            <a href="#services">Services</a> |
-            <a href="#packages">Packages</a> |
-            <a href="#blog">Blog</a> |
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
+    <nav class="navbar" aria-label="Navigasi utama">
+        <ul class="menu">
+            <li><a href="destinasi.php">Beranda</a></li>
+            <li><a href="destinasi.php">Destinasi</a></li>
+            <li><a href="tampilan_service.php" class="aktif">Layanan</a></li>
+            <li><a href="#about">Tentang Kami</a></li>
+        </ul>
+        <a href="login.php" class="tombol-utama">Login</a>
+    </nav>
 
     <main>
 
