@@ -39,7 +39,7 @@ if ($koneksi && $id > 0) {
             if (mysqli_stmt_execute($stmt)) {
                 mysqli_stmt_close($stmt);
                 mysqli_close($koneksi);
-                header('Location: detail_destinations.php?id=' . $id);
+                header('Location: detail_destinasi.php?id=' . $id);
                 exit;
             }
             $galat = 'Gagal memperbarui data wisata.';
@@ -71,21 +71,27 @@ if ($koneksi && $id > 0) {
 </head>
 <body class="halaman-form">
   <header class="kepala-form">
-    <div class="bar-form">
-      <a href="lihat_destinations.php" class="merek-link">
-        <div class="merek-teks">
-          <span class="merek-nama">Wanderly</span>
-          <span class="merek-tag">Edit Destinasi</span>
-        </div>
+    <nav class="navbar" aria-label="Navigasi utama">
+      <a href="tampilan.php" class="merek-link" aria-label="Wanderly, halaman beranda">
+        <span class="merek-nama">Wanderly</span>
       </a>
-      <a href="lihat_destinasi.php" class="tombol-kembali">&larr; Kembali ke daftar</a>
-    </div>
+      <ul class="menu">
+        <li><a href="tampilan.php">Beranda</a></li>
+        <li><a href="tampilan_destinations.php" class="aktif">Destinasi</a></li>
+        <li><a href="tampilan_service.php">Layanan</a></li>
+        <li><a href="tampilan.php#tentang">Tentang Kami</a></li>
+      </ul>
+      <div class="aksi-kepala">
+        <a href="lihat_destinasi.php" class="tombol-kembali">&larr; Kembali</a>
+        <a href="login.php" class="tombol-login">Login</a>
+      </div>
+    </nav>
   </header>
 
   <main class="wadah-form">
     <div class="kartu-form">
       <?php if (!$wisata): ?>
-        <h1 class="judul-form-kecil">Destinasi tidak ditemukan</h1>
+        <h1 class="judul-kecil-utama">Destinasi tidak ditemukan</h1>
         <p class="teks-bantu">Pastikan koneksi database aktif dan ID destinasi valid.</p>
         <a href="lihat_destinasi.php" class="tombol-simpan">Kembali ke daftar</a>
       <?php else: ?>
@@ -162,7 +168,7 @@ if ($koneksi && $id > 0) {
 
           <div class="aksi-form">
             <button type="submit" class="tombol-simpan">Simpan Perubahan</button>
-            <a href="detail_destinations.php?id=<?= (int) $wisata['id_wisata'] ?>" class="tombol-batal">Batal</a>
+            <a href="detail_destinasi.php?id=<?= (int) $wisata['id_wisata'] ?>" class="tombol-batal">Batal</a>
           </div>
         </form>
       <?php endif; ?>

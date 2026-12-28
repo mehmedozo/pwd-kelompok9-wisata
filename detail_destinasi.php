@@ -48,15 +48,21 @@ if ($koneksi && $id > 0) {
 </head>
 <body class="halaman-form">
   <header class="kepala-form">
-    <div class="bar-form">
-      <a href="lihat_destinations.php" class="merek-link">
-        <div class="merek-teks">
-          <span class="merek-nama">Wanderly</span>
-          <span class="merek-tag">Detail Destinasi</span>
-        </div>
+    <nav class="navbar" aria-label="Navigasi utama">
+      <a href="tampilan.php" class="merek-link" aria-label="Wanderly, halaman beranda">
+        <span class="merek-nama">Wanderly</span>
       </a>
-      <a href="lihat_destinasi.php" class="tombol-alt">&larr; Kembali ke Daftar</a>
-    </div>
+      <ul class="menu">
+        <li><a href="tampilan.php">Beranda</a></li>
+        <li><a href="tampilan_destinations.php" class="aktif">Destinasi</a></li>
+        <li><a href="tampilan_service.php">Layanan</a></li>
+        <li><a href="tampilan.php#tentang">Tentang Kami</a></li>
+      </ul>
+      <div class="aksi-kepala">
+        <a href="lihat_destinasi.php" class="tombol-kembali">&larr; Kembali</a>
+        <a href="login.php" class="tombol-login">Login</a>
+      </div>
+    </nav>
   </header>
 
   <main class="wadah-detail">
@@ -120,7 +126,7 @@ if ($koneksi && $id > 0) {
 
           <div class="aksi-detail">
             <a href="edit_destinasi.php?id=<?= (int) $wisata['id_wisata'] ?>" class="tombol-simpan">Edit destinasi</a>
-            <a href="hapus_destinations.php?id=<?= (int) $wisata['id_wisata'] ?>" class="tombol-hapus-detail">Hapus destinasi</a>
+            <a href="hapus_destinasi.php?id=<?= (int) $wisata['id_wisata'] ?>" class="tombol-hapus-detail">Hapus destinasi</a>
             <a href="tampilan_destinations.php" class="tombol-batal">Lihat di halaman utama</a>
           </div>
         </div>

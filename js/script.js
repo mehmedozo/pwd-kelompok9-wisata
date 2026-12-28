@@ -49,7 +49,7 @@ const formPesan = document.getElementById("form-pesan");
 const dialogPesan = document.getElementById("dialog-pesan");
 const ringkasDialog = document.getElementById("ringkas-dialog");
 const statusDialog = document.getElementById("status-dialog");
-const judulDialog = document.getElementById("judul-dialog");
+const judulDialog = document.getElementById("dialog-title");
 const ketDialog = document.getElementById("ket-dialog");
 const tombolKonfirmasi = document.getElementById("konfirmasi-pesan");
 const tombolTutupDialog = document.getElementById("tutup-dialog");
@@ -82,8 +82,22 @@ function ambilUrlFoto(path) {
   if (teks === "") {
     return "";
   }
+
+  if (/^[a-z][a-z0-9+.-]*:/i.test(teks)) {
+    try {
+      const url = new URL(teks);
+      if (url.protocol === "http:" || url.protocol === "https:") {
+        return url.href;
+      }
+    } catch (error) {
+      return "";
+    }
+    return "";
+  }
+
+  const jalanLokal = teks.replace(/^\.?\//, "");
   try {
-    const url = new URL(teks, window.location.href);
+    const url = new URL(jalanLokal, window.location.href);
     if (url.protocol === "http:" || url.protocol === "https:") {
       return url.href;
     }
@@ -220,7 +234,7 @@ function tampilkanTiket(wisata) {
   let tiketPertama = null;
 
   wisata.tiket.forEach(function (t) {
-    const opsi = new Option(t.nama + " \u2014 " + formatRupiah(t.harga), String(t.id));
+    const opsi = new Option(t.nama + " \u2014 " + formatRupiah(t.price), String(t.id));
     if (t.kuota === 0) {
       opsi.disabled = true;
     } else if (!tiketPertama) {
@@ -234,7 +248,7 @@ function tampilkanTiket(wisata) {
     html += '<button type="button" data-ticket-id="' + t.id + '"' + atributDisabled + ' class="opsi-tiket w-full text-left flex items-center justify-between gap-4 p-4 rounded-md border border-soft hover:border-forest bg-sage-light transition">';
     html += '<div><h3 class="text-sm font-semibold text-ink">' + escapeHtml(t.nama) + "</h3>";
     html += '<p class="text-xs text-muted mt-1">' + statusKuota + "</p></div>";
-    html += '<span class="font-serif text-lg sm:text-xl font-semibold text-forest shrink-0">' + formatRupiah(t.harga) + "</span>";
+    html += '<span class="font-serif text-lg sm:text-xl font-semibold text-forest shrink-0">' + formatRupiah(t.price) + "</span>";
     html += "</button>";
   });
 
@@ -292,7 +306,9 @@ function tampilkanDaftarWisata() {
   hasil.forEach(function (w) {
     const disukai = daftarFavorit.has(w.id);
     const isiHati = disukai ? "currentColor" : "none";
-    const foto = w.foto ? '<img src="' + escapeHtml(w.foto) + '" alt="Pemandangan ' + escapeHtml(w.nama) + '" loading="lazy" class="foto-wisata" />' : "";
+    const foto = w.foto
+      ? '<img src="' + escapeHtml(w.foto) + '" alt="Pemandangan ' + escapeHtml(w.nama) + '" loading="lazy" class="foto-wisata" onerror="this.onerror=null;this.src=\'gambar/bali.jpeg\';" />'
+      : "";
     const subjudul = w.lokasi || w.deskripsi || "Lokasi belum ditambahkan.";
 
     html += '<article class="kartu-wisata">';
@@ -649,17 +665,26 @@ function bukaWisataAktif() {
   }
 }
 
-document.getElementById("tombol-rencana").addEventListener("click", bukaWisataAktif);
+const tombolRencana = document.getElementById("tombol-rencana");
+if (tombolRencana) {
+  tombolRencana.addEventListener("click", bukaWisataAktif);
+}
 
-document.getElementById("rencana-ponsel").addEventListener("click", function () {
-  aturMenuPonsel(false);
-  bukaWisataAktif();
-});
+const rencanaPonsel = document.getElementById("rencana-ponsel");
+if (rencanaPonsel) {
+  rencanaPonsel.addEventListener("click", function () {
+    aturMenuPonsel(false);
+    bukaWisataAktif();
+  });
+}
 
-document.getElementById("cari-nav").addEventListener("click", function () {
-  tampilkanBeranda("#jelajah");
-  inputCari.focus();
-});
+const cariNav = document.getElementById("cari-nav");
+if (cariNav) {
+  cariNav.addEventListener("click", function () {
+    tampilkanBeranda("#jelajah");
+    inputCari.focus();
+  });
+}
 
 tombolMenu.addEventListener("click", function () {
   const sedangTerbuka = tombolMenu.getAttribute("aria-expanded") === "true";

@@ -102,18 +102,21 @@ if ($koneksi) {
 </head>
 <body class="halaman-admin">
   <header class="kepala-admin">
-    <div class="bar-admin">
-      <a href="tampilan_destinations.php" class="merek-admin">
-        <div class="merek-teks-admin">
-          <span class="merek-nama-admin">Wanderly</span>
-          <span class="merek-keterangan-admin">Kelola Wisata</span>
-        </div>
+    <nav class="navbar" aria-label="Navigasi utama">
+      <a href="tampilan.php" class="merek-admin" aria-label="Wanderly, halaman beranda">
+        <span class="merek-nama-admin">Wanderly</span>
       </a>
+      <ul class="menu">
+        <li><a href="tampilan.php">Beranda</a></li>
+        <li><a href="tampilan_destinations.php" class="aktif">Destinasi</a></li>
+        <li><a href="tampilan_service.php">Layanan</a></li>
+        <li><a href="#tentang">Tentang Kami</a></li>
+      </ul>
       <div class="aksi-kepala">
-        <a href="tampilan_destinations.php" class="tombol-putih">Kembali ke Beranda</a>
-        <a href="tambah_destinasi.php" class="tombol-lime">+ Tambah Destinasi</a>
+        <a href="tambah_destinasi.php" class="tombol-lime">+ Tambah</a>
+        <a href="login.php" class="tombol-login">Login</a>
       </div>
-    </div>
+    </nav>
   </header>
 
   <main class="wadah-admin">

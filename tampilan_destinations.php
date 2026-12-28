@@ -15,43 +15,28 @@
 <body class="halaman-wisata">
 
   <header class="kepala-wisata">
-    <div class="bar-wisata">
-      <a href="#beranda" id="merek" class="merek-wisata">
-        <div class="merek-teks-wisata">
-          <span class="nama-wisata">Wanderly</span>
-          <span class="tag-wisata">Wisata &amp; Tur</span>
-        </div>
+    <nav class="navbar" aria-label="Navigasi utama">
+      <a href="tampilan.php" class="merek-wisata" aria-label="Wanderly, halaman beranda">
+        <span class="nama-wisata">Wanderly</span>
       </a>
 
-      <nav class="menu-utama" aria-label="Navigasi utama">
-        <a href="#beranda" class="menu-link">Beranda</a>
-        <a href="#jelajah" class="menu-link aktif">Destinasi</a>
-        <a href="#tentang" class="menu-link">Tentang</a>
-        <a href="#jelajah" class="menu-link">Layanan</a>
-        <a href="#jelajah" class="menu-link">Kategori</a>
-        <a href="#ide-liburan" class="menu-link">Ide liburan</a>
-        <a href="lihat_destinasi.php" class="menu-link">Kelola Wisata</a>
-        <a href="#kontak" class="menu-link">Kontak</a>
-      </nav>
+      <ul class="menu">
+        <li><a href="tampilan.php">Beranda</a></li>
+        <li><a href="tampilan_destinations.php" class="aktif">Destinasi</a></li>
+        <li><a href="tampilan_service.php">Layanan</a></li>
+        <li><a href="#tentang">Tentang Kami</a></li>
+      </ul>
 
       <div class="aksi-wisata">
-        <button id="cari-nav" type="button" aria-label="Cari destinasi" class="tombol-bulat">
-          <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-          </svg>
-        </button>
-
-        <button id="tombol-rencana" type="button" class="tombol-rencana">
-          <span>Rencanakan kunjungan</span>
-        </button>
-
+        <a href="lihat_destinasi.php" class="tombol-kelola">Kelola</a>
+        <a href="login.php" class="tombol-login">Login</a>
         <button id="tombol-menu" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu-ponsel" class="tombol-menu">
           <svg aria-hidden="true" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
         </button>
       </div>
-    </div>
+    </nav>
 
     <div id="menu-ponsel" class="menu-ponsel sembunyi">
       <a href="#beranda" class="tautan-ponsel block px-3 py-2 rounded-md text-white-80 hover:bg-white-5 hover:text-lime">Beranda</a>
@@ -190,7 +175,7 @@
 
       <div class="wadah-judul-detail">
         <button id="tombol-kembali" type="button" class="tombol-kembali">
-          <span>&larr;</span>
+          <span aria-hidden="true">&larr;</span>
           <span>Kembali ke semua destinasi</span>
         </button>
 
@@ -466,11 +451,11 @@
 
   <!-- Dialog ini memisahkan ringkasan pesanan dari halaman utama saat ditampilkan. -->
   <div id="dialog-pesan" class="sembunyi kotak-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1">
-    <div class="kotak-dialog-box muncul">
-      <p id="status-dialog" class="status-kotak-dialog">RINGKASAN PESANAN</p>
-      <h2 id="judul-dialog" class="judul-kotak-dialog">Periksa pesanan Anda</h2>
-      <p id="ket-dialog" class="ket-kotak-dialog">Pesanan disimpan di perangkat ini. Belum ada pembayaran.</p>
-      <div id="ringkas-dialog" class="ringkas-kotak-dialog"></div>
+    <div class="dialog-box muncul">
+      <p id="status-dialog" class="status-dialog">RINGKASAN PESANAN</p>
+      <h2 id="dialog-title" class="judul-dialog">Periksa pesanan Anda</h2>
+      <p id="ket-dialog" class="ket-dialog">Pesanan disimpan di perangkat ini. Belum ada pembayaran.</p>
+      <div id="ringkas-dialog" class="ringkas-dialog"></div>
       <div class="aksi-dialog">
         <button id="konfirmasi-pesan" type="button" class="confirm-btn">
           Konfirmasi pesanan

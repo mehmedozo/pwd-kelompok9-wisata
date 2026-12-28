@@ -7,6 +7,8 @@ $galat = '';
 
 if ($koneksi && $id > 0) {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        mysqli_begin_transaction($koneksi);
+
         $stmtTiket = mysqli_prepare($koneksi, "DELETE FROM tiket WHERE id_wisata = ?");
         mysqli_stmt_bind_param($stmtTiket, "i", $id);
         $okTiket = mysqli_stmt_execute($stmtTiket);
@@ -17,12 +19,14 @@ if ($koneksi && $id > 0) {
             mysqli_stmt_bind_param($stmtWisata, "i", $id);
             if (mysqli_stmt_execute($stmtWisata)) {
                 mysqli_stmt_close($stmtWisata);
+                mysqli_commit($koneksi);
                 mysqli_close($koneksi);
-                header('Location: lihat_destinations.php?pesan=' . urlencode('Destinasi berhasil dihapus.'));
+                header('Location: lihat_destinasi.php?pesan=' . urlencode('Destinasi berhasil dihapus.'));
                 exit;
             }
             mysqli_stmt_close($stmtWisata);
         }
+        mysqli_rollback($koneksi);
         $galat = 'Destinasi tidak dapat dihapus karena masih terkait dengan data pemesanan.';
     }
 
@@ -48,21 +52,27 @@ if ($koneksi && $id > 0) {
 </head>
 <body class="halaman-form">
   <header class="kepala-form">
-    <div class="bar-form">
-      <a href="lihat_destinations.php" class="merek-link">
-        <div class="merek-teks">
-          <span class="merek-nama">Wanderly</span>
-          <span class="merek-tag">Hapus Destinasi</span>
-        </div>
+    <nav class="navbar" aria-label="Navigasi utama">
+      <a href="tampilan.php" class="merek-link" aria-label="Wanderly, halaman beranda">
+        <span class="merek-nama">Wanderly</span>
       </a>
-      <a href="lihat_destinasi.php" class="tombol-alt">&larr; Kembali</a>
-    </div>
+      <ul class="menu">
+        <li><a href="tampilan.php">Beranda</a></li>
+        <li><a href="tampilan_destinations.php" class="aktif">Destinasi</a></li>
+        <li><a href="tampilan_service.php">Layanan</a></li>
+        <li><a href="tampilan.php#tentang">Tentang Kami</a></li>
+      </ul>
+      <div class="aksi-kepala">
+        <a href="lihat_destinasi.php" class="tombol-kembali">&larr; Kembali</a>
+        <a href="login.php" class="tombol-login">Login</a>
+      </div>
+    </nav>
   </header>
 
   <main class="wadah-hapus">
     <div class="kartu-form kartu-hapus">
       <?php if (!$wisata): ?>
-        <h1 class="judul-form-kecil">Destinasi tidak ditemukan</h1>
+        <h1 class="judul-kecil-utama">Destinasi tidak ditemukan</h1>
         <p class="teks-bantu">Pastikan koneksi database aktif dan ID destinasi valid.</p>
         <a href="lihat_destinasi.php" class="tombol-simpan">Kembali ke daftar</a>
       <?php else: ?>
@@ -83,7 +93,7 @@ if ($koneksi && $id > 0) {
         <form method="POST" class="aksi-form">
           <input type="hidden" name="id_wisata" value="<?= (int) $wisata['id_wisata'] ?>" />
           <button type="submit" class="tombol-hapus-data">Ya, hapus destinasi</button>
-          <a href="lihat_destinations.php" class="tombol-batal">Batal</a>
+          <a href="lihat_destinasi.php" class="tombol-batal">Batal</a>
         </form>
       <?php endif; ?>
     </div>

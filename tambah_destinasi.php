@@ -37,6 +37,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if ($galat === '' && $koneksi) {
+        mysqli_begin_transaction($koneksi);
+
         $stmt = mysqli_prepare(
             $koneksi,
             "INSERT INTO wisata (nama_wisata, kategori, lokasi, deskripsi, jam_buka, jam_tutup, foto, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?)"
@@ -49,15 +51,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($namaTiket !== '' && $hargaTiket >= 0) {
                 $stmtTiket = mysqli_prepare($koneksi, "INSERT INTO tiket (id_wisata, nama_tiket, harga, kuota) VALUES (?, ?, ?, ?)");
                 mysqli_stmt_bind_param($stmtTiket, "isdi", $idBaru, $namaTiket, $hargaTiket, $kuotaTiket);
-                mysqli_stmt_execute($stmtTiket);
+                $okTiket = mysqli_stmt_execute($stmtTiket);
                 mysqli_stmt_close($stmtTiket);
+
+                if (!$okTiket) {
+                    mysqli_rollback($koneksi);
+                    $galat = 'Destinasi belum tersimpan. Coba lagi beberapa saat.';
+                }
             }
-            mysqli_close($koneksi);
-            header('Location: lihat_destinations.php?pesan=' . urlencode('Destinasi "' . $nama . '" berhasil ditambah.'));
-            exit;
+
+            if ($galat === '') {
+                mysqli_commit($koneksi);
+                mysqli_close($koneksi);
+                header('Location: lihat_destinasi.php?pesan=' . urlencode('Destinasi "' . $nama . '" berhasil ditambah.'));
+                exit;
+            }
+        } else {
+            mysqli_stmt_close($stmt);
+            mysqli_rollback($koneksi);
+            $galat = 'Destinasi belum tersimpan. Coba lagi beberapa saat.';
         }
-        $galat = 'Destinasi belum tersimpan. Coba lagi beberapa saat.';
-        mysqli_stmt_close($stmt);
     } elseif ($galat === '' && !$koneksi) {
         $galat = 'Database belum terhubung.';
     }
@@ -77,15 +90,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body class="halaman-form">
   <header class="kepala-form">
-    <div class="bar-form">
-      <a href="lihat_destinations.php" class="merek-link">
-        <div class="merek-teks">
-          <span class="merek-nama">Wanderly</span>
-          <span class="merek-tag">Tambah Destinasi</span>
-        </div>
+    <nav class="navbar" aria-label="Navigasi utama">
+      <a href="tampilan.php" class="merek-link" aria-label="Wanderly, halaman beranda">
+        <span class="merek-nama">Wanderly</span>
       </a>
-      <a href="lihat_destinations.php" class="tombol-kembali">&larr; Kembali ke daftar</a>
-    </div>
+      <ul class="menu">
+        <li><a href="tampilan.php">Beranda</a></li>
+        <li><a href="tampilan_destinations.php" class="aktif">Destinasi</a></li>
+        <li><a href="tampilan_service.php">Layanan</a></li>
+        <li><a href="tampilan.php#tentang">Tentang Kami</a></li>
+      </ul>
+      <div class="aksi-kepala">
+        <a href="lihat_destinasi.php" class="tombol-kembali">&larr; Kembali</a>
+        <a href="login.php" class="tombol-login">Login</a>
+      </div>
+    </nav>
   </header>
 
   <main class="wadah-form">
@@ -182,7 +201,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <div class="aksi-form">
           <button type="submit" class="tombol-simpan">Simpan Destinasi</button>
-          <a href="lihat_destinations.php" class="tombol-batal">Batal</a>
+          <a href="lihat_destinasi.php" class="tombol-batal">Batal</a>
         </div>
       </form>
     </div>
