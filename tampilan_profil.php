@@ -568,7 +568,7 @@
 
       <div class="grid-tim">
         <div class="kartu-tim">
-          <img class="foto-tim" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Elena Vance">
+          <img class="foto-tim" src="" alt="foto-rasyid">
           <div class="isi-tim">
             <span class="jabatan-tim">PROJECT MANAGER</span>
             <h3 class="nama-tim">Muhammad Rasyid RA</h3>
@@ -578,7 +578,7 @@
         </div>
 
         <div class="kartu-tim">
-          <img class="foto-tim" src="c:\Users\Hype G12\Downloads\foto fatur.jpeg" alt="Fatkhur RA">
+          <img class="foto-tim" src="pwd-kelompok9-wisata/gambar/foto-fatur.png" alt="foto-fatur">
           <div class="isi-tim">
             <span class="jabatan-tim">ANGGOTA</span>
             <h3 class="nama-tim">Fatkhur RA</h3>
@@ -588,7 +588,7 @@
         </div>
 
         <div class="kartu-tim">
-          <img class="foto-tim" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80" alt="Sora Takahashi">
+          <img class="foto-tim" src="pwd-kelompok9-wisata/gambar/foto-hilmi.png" alt="foto-hilmi">
           <div class="isi-tim">
             <span class="jabatan-tim">ANGGOTA</span>
             <h3 class="nama-tim">Hilmi Dzaki W</h3>
@@ -598,7 +598,7 @@
         </div>
 
          <div class="kartu-tim">
-          <img class="foto-tim" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80" alt="Sora Takahashi">
+          <img class="foto-tim" src="pwd-kelompok9-wisata/gambar/webcam-toy-photo4.jpg" alt="foto-rezon">
           <div class="isi-tim">
             <span class="jabatan-tim">ANGGOTA</span>
             <h3 class="nama-tim">Rezon Airisyafalah R</h3>
