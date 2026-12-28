@@ -3,15 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-style.css
- tambah_destinasi.php
- lihat_destinasi.php
- hapus_destinasi.php
- edit_destinasi.php
- tampilan_destinations.php
- detail_destinasi.php
-
-perbaiki nama class pada file php agar lebih pendek dan mudah di bahami oleh pembaca/dosen.  <meta name="description" content="Lihat destinasi wisata, jadwal kunjungan, dan harga tiket di Wanderly Travel & Tours." />
+  <meta name="description" content="Lihat destinasi wisata, jadwal kunjungan, dan harga tiket di Wanderly Travel & Tours." />
   <title>Wanderly Travel &amp; Tours | Destinasi dan Pemesanan</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
