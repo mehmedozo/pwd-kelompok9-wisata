@@ -100,58 +100,58 @@ if ($koneksi) {
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=<?= filemtime(__DIR__ . '/css/style.css') ?>" />
 </head>
-<body class="bg-sage text-ink font-sans">
-  <header class="sticky top-0 z-50 bg-forest border-b border-white-10 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <a href="tampilan_destinations.php" class="flex gap-3 shrink-0">
-        <div class="leading-none">
-          <span class="block font-serif text-xl font-semibold text-white">Wanderly</span>
-          <span class="block text-[9px] font-semibold tracking-[0.22em] text-lime uppercase mt-1">Kelola Wisata</span>
+<body class="halaman-admin">
+  <header class="kepala-admin">
+    <div class="bar-admin">
+      <a href="tampilan_destinations.php" class="merek-admin">
+        <div class="merek-teks-admin">
+          <span class="merek-nama-admin">Wanderly</span>
+          <span class="merek-keterangan-admin">Kelola Wisata</span>
         </div>
       </a>
-      <div class="flex items-center gap-3">
-        <a href="tampilan_destinations.php" class="tombol-alt">Kembali ke Beranda</a>
-        <a href="tambah_destinasi.php" class="tombol-utama">+ Tambah Destinasi</a>
+      <div class="aksi-kepala">
+        <a href="tampilan_destinations.php" class="tombol-putih">Kembali ke Beranda</a>
+        <a href="tambah_destinasi.php" class="tombol-lime">+ Tambah Destinasi</a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+  <main class="wadah-admin">
+    <div class="judul-halaman">
       <div>
-        <p class="text-xs font-semibold tracking-[0.2em] text-green-700 uppercase mb-1">MANAJEMEN DESTINASI</p>
-        <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-ink">Daftar Semua Destinasi</h1>
+        <p class="label-halaman">MANAJEMEN DESTINASI</p>
+        <h1 class="judul-besar">Daftar Semua Destinasi</h1>
       </div>
-      <p class="text-sm text-muted">Total: <strong><?= count($daftar) ?></strong> destinasi <?= $pakaiDb ? '(Database MySQL)' : '(Mode Bawaan)' ?></p>
+      <p class="jumlah-data">Total: <strong><?= count($daftar) ?></strong> destinasi <?= $pakaiDb ? '(Database MySQL)' : '(Mode Bawaan)' ?></p>
     </div>
 
     <?php if (isset($_GET['pesan'])): ?>
-      <div class="mb-6 p-4 rounded-xl bg-white border border-forest text-sm font-semibold text-forest">
+      <div class="pesan-sukses">
         <?= htmlspecialchars($_GET['pesan']) ?>
       </div>
     <?php endif; ?>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="daftar-kartu">
       <?php foreach ($daftar as $w): ?>
-        <article class="bg-white border border-subtle rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
+        <article class="kartu-destinasi">
           <div>
             <?php if (!empty($w['foto'])): ?>
-              <img src="<?= htmlspecialchars($w['foto']) ?>" alt="<?= htmlspecialchars($w['nama_wisata']) ?>" class="w-full h-52 object-cover" />
+              <img src="<?= htmlspecialchars($w['foto']) ?>" alt="<?= htmlspecialchars($w['nama_wisata']) ?>" class="foto-kartu" />
             <?php endif; ?>
-            <div class="p-5">
-              <div class="flex items-center justify-between gap-2 mb-2">
-                <span class="text-xs font-semibold text-green-700 uppercase"><?= htmlspecialchars($w['kategori']) ?></span>
-                <span class="text-xs px-3 py-1 rounded-full bg-sage text-ink font-semibold"><?= htmlspecialchars($w['status'] ?? 'aktif') ?></span>
+            <div class="isi-kartu">
+              <div class="baris-status">
+                <span class="kategori-kartu"><?= htmlspecialchars($w['kategori']) ?></span>
+                <span class="status-kartu"><?= htmlspecialchars($w['status'] ?? 'aktif') ?></span>
               </div>
-              <h2 class="font-serif text-xl font-semibold text-ink mb-1"><?= htmlspecialchars($w['nama_wisata']) ?></h2>
-              <p class="text-xs text-muted mb-3"><?= htmlspecialchars($w['lokasi'] ?? '-') ?></p>
-              <p class="text-sm text-ink leading-relaxed"><?= htmlspecialchars(mb_strimwidth($w['deskripsi'] ?? '', 0, 120, '...')) ?></p>
+              <h2 class="nama-kartu"><?= htmlspecialchars($w['nama_wisata']) ?></h2>
+              <p class="lokasi-kartu"><?= htmlspecialchars($w['lokasi'] ?? '-') ?></p>
+              <p class="deskripsi-kartu"><?= htmlspecialchars(mb_strimwidth($w['deskripsi'] ?? '', 0, 120, '...')) ?></p>
             </div>
           </div>
-          <div class="p-5 pt-0 flex items-center gap-2 border-t border-subtle py-4">
-            <a href="detail_destinasi.php?id=<?= (int) $w['id_wisata'] ?>" class="px-4 py-2 rounded-full bg-forest text-lime text-xs font-semibold">Detail</a>
-            <a href="edit_destinasi.php?id=<?= (int) $w['id_wisata'] ?>" class="px-4 py-2 rounded-full border border-subtle text-ink text-xs font-semibold">Edit</a>
-            <a href="hapus_destinasi.php?id=<?= (int) $w['id_wisata'] ?>" class="px-4 py-2 rounded-full border border-subtle text-red-500 text-xs font-semibold">Hapus</a>
+          <div class="aksi-kartu">
+            <a href="detail_destinasi.php?id=<?= (int) $w['id_wisata'] ?>" class="tombol-detail">Detail</a>
+            <a href="edit_destinasi.php?id=<?= (int) $w['id_wisata'] ?>" class="tombol-edit">Edit</a>
+            <a href="hapus_destinasi.php?id=<?= (int) $w['id_wisata'] ?>" class="tombol-hapus">Hapus</a>
           </div>
         </article>
       <?php endforeach; ?>

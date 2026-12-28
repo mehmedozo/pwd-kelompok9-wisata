@@ -69,100 +69,100 @@ if ($koneksi && $id > 0) {
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=<?= filemtime(__DIR__ . '/css/style.css') ?>" />
 </head>
-<body class="bg-sage text-ink font-sans">
-  <header class="sticky top-0 z-50 bg-forest border-b border-white-10 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <a href="lihat_destinations.php" class="flex gap-3 shrink-0">
-        <div class="leading-none">
-          <span class="block font-serif text-xl font-semibold text-white">Wanderly</span>
-          <span class="block text-[9px] font-semibold tracking-[0.22em] text-lime uppercase mt-1">Edit Destinasi</span>
+<body class="halaman-form">
+  <header class="kepala-form">
+    <div class="bar-form">
+      <a href="lihat_destinations.php" class="merek-link">
+        <div class="merek-teks">
+          <span class="merek-nama">Wanderly</span>
+          <span class="merek-tag">Edit Destinasi</span>
         </div>
       </a>
-      <a href="lihat_destinasi.php" class="tombol-alt">&larr; Kembali ke Daftar</a>
+      <a href="lihat_destinasi.php" class="tombol-kembali">&larr; Kembali ke daftar</a>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-    <div class="bg-white border border-subtle rounded-xl p-6 sm:p-8 shadow-sm">
+  <main class="wadah-form">
+    <div class="kartu-form">
       <?php if (!$wisata): ?>
-        <h1 class="font-serif text-2xl font-semibold text-ink mb-2">Destinasi tidak ditemukan</h1>
-        <p class="text-sm text-muted mb-6">Pastikan koneksi database aktif dan ID destinasi valid.</p>
-        <a href="lihat_destinasi.php" class="tombol-utama">Kembali ke Daftar</a>
+        <h1 class="judul-form-kecil">Destinasi tidak ditemukan</h1>
+        <p class="teks-bantu">Pastikan koneksi database aktif dan ID destinasi valid.</p>
+        <a href="lihat_destinasi.php" class="tombol-simpan">Kembali ke daftar</a>
       <?php else: ?>
-        <p class="text-xs font-semibold tracking-[0.2em] text-green-700 uppercase mb-1">PERBARUI WISATA</p>
-        <h1 class="font-serif text-3xl font-semibold text-ink mb-6">Edit Destinasi</h1>
+        <p class="judul-kecil">DATA DESTINASI</p>
+        <h1 class="judul-form">Edit destinasi</h1>
 
         <?php if ($galat !== ''): ?>
-          <div class="mb-6 p-4 rounded-lg bg-sage border border-subtle text-sm font-semibold text-red-500">
+          <div class="pesan-galat">
             <?= htmlspecialchars($galat) ?>
           </div>
         <?php endif; ?>
 
-        <form method="POST" enctype="multipart/form-data" class="form-pesan space-y-4">
+        <form method="POST" enctype="multipart/form-data" class="form-destinasi">
           <input type="hidden" name="id_wisata" value="<?= (int) $wisata['id_wisata'] ?>" />
-          <div>
+          <div class="kolom-form">
             <label for="nama_wisata">Nama Wisata *</label>
-            <input id="nama_wisata" type="text" name="nama_wisata" required value="<?= htmlspecialchars($wisata['nama_wisata']) ?>" class="h-11 px-4 rounded-lg border border-subtle bg-sage-light text-sm" />
+            <input id="nama_wisata" type="text" name="nama_wisata" required value="<?= htmlspecialchars($wisata['nama_wisata']) ?>" />
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
+          <div class="grid-dua">
+            <div class="kolom-form">
               <label for="kategori">Kategori *</label>
-              <select id="kategori" name="kategori" required class="h-11 px-4 rounded-lg border border-subtle bg-sage-light text-sm">
+              <select id="kategori" name="kategori" required>
                 <?php foreach (['Pantai & Pulau', 'Budaya & Warisan', 'Alam & Satwa', 'Petualangan & Trekking', 'Kemewahan & Relaksasi'] as $kat): ?>
                   <option value="<?= $kat ?>" <?= $wisata['kategori'] === $kat ? 'selected' : '' ?>><?= $kat ?></option>
                 <?php endforeach; ?>
               </select>
             </div>
-            <div>
+            <div class="kolom-form">
               <label for="status">Status</label>
-              <select id="status" name="status" class="h-11 px-4 rounded-lg border border-subtle bg-sage-light text-sm">
+              <select id="status" name="status">
                 <option value="aktif" <?= ($wisata['status'] ?? 'aktif') === 'aktif' ? 'selected' : '' ?>>Aktif</option>
                 <option value="nonaktif" <?= ($wisata['status'] ?? '') === 'nonaktif' ? 'selected' : '' ?>>Nonaktif</option>
               </select>
             </div>
           </div>
 
-          <div>
+          <div class="kolom-form">
             <label for="lokasi">Lokasi</label>
-            <input id="lokasi" type="text" name="lokasi" value="<?= htmlspecialchars($wisata['lokasi'] ?? '') ?>" class="h-11 px-4 rounded-lg border border-subtle bg-sage-light text-sm" />
+            <input id="lokasi" type="text" name="lokasi" value="<?= htmlspecialchars($wisata['lokasi'] ?? '') ?>" />
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
+          <div class="grid-dua">
+            <div class="kolom-form">
               <label for="jam_buka">Jam Buka</label>
-              <input id="jam_buka" type="time" name="jam_buka" value="<?= htmlspecialchars(substr($wisata['jam_buka'] ?? '06:00', 0, 5)) ?>" class="h-11 px-4 rounded-lg border border-subtle bg-sage-light text-sm" />
+              <input id="jam_buka" type="time" name="jam_buka" value="<?= htmlspecialchars(substr($wisata['jam_buka'] ?? '06:00', 0, 5)) ?>" />
             </div>
-            <div>
+            <div class="kolom-form">
               <label for="jam_tutup">Jam Tutup</label>
-              <input id="jam_tutup" type="time" name="jam_tutup" value="<?= htmlspecialchars(substr($wisata['jam_tutup'] ?? '18:00', 0, 5)) ?>" class="h-11 px-4 rounded-lg border border-subtle bg-sage-light text-sm" />
+              <input id="jam_tutup" type="time" name="jam_tutup" value="<?= htmlspecialchars(substr($wisata['jam_tutup'] ?? '18:00', 0, 5)) ?>" />
             </div>
           </div>
 
-          <div>
+          <div class="kolom-form">
             <label for="deskripsi">Deskripsi Wisata</label>
-            <textarea id="deskripsi" name="deskripsi" rows="4" class="w-full p-4 rounded-lg border border-subtle bg-sage-light text-sm"><?= htmlspecialchars($wisata['deskripsi'] ?? '') ?></textarea>
+            <textarea id="deskripsi" name="deskripsi" rows="4"><?= htmlspecialchars($wisata['deskripsi'] ?? '') ?></textarea>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
+          <div class="grid-dua">
+            <div class="kolom-form">
               <label for="foto_pilih">Pilih Foto dari Folder Gambar</label>
-              <select id="foto_pilih" name="foto_pilih" class="h-11 px-4 rounded-lg border border-subtle bg-sage-light text-sm">
+              <select id="foto_pilih" name="foto_pilih">
                 <option value="">-- Tanpa Foto --</option>
                 <?php foreach ($daftarFoto as $f): ?>
                   <option value="<?= htmlspecialchars($f) ?>" <?= ($wisata['foto'] ?? '') === $f ? 'selected' : '' ?>><?= htmlspecialchars($f) ?></option>
                 <?php endforeach; ?>
               </select>
             </div>
-            <div>
+            <div class="kolom-form">
               <label for="foto_upload">Atau Unggah Foto Baru</label>
-              <input id="foto_upload" type="file" name="foto_upload" accept=".jpg,.jpeg,.png,.webp" class="h-11 p-2 rounded-lg border border-subtle bg-sage-light text-xs" />
+              <input id="foto_upload" type="file" name="foto_upload" accept=".jpg,.jpeg,.png,.webp" />
             </div>
           </div>
 
-          <div class="flex items-center gap-3 pt-4">
-            <button type="submit" class="tombol-utama">Simpan Perubahan</button>
-            <a href="detail_destinations.php?id=<?= (int) $wisata['id_wisata'] ?>" class="px-5 py-2.5 rounded-full border border-subtle text-sm font-semibold text-ink">Batal</a>
+          <div class="aksi-form">
+            <button type="submit" class="tombol-simpan">Simpan Perubahan</button>
+            <a href="detail_destinations.php?id=<?= (int) $wisata['id_wisata'] ?>" class="tombol-batal">Batal</a>
           </div>
         </form>
       <?php endif; ?>

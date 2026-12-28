@@ -46,44 +46,44 @@ if ($koneksi && $id > 0) {
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=<?= filemtime(__DIR__ . '/css/style.css') ?>" />
 </head>
-<body class="bg-sage text-ink font-sans">
-  <header class="sticky top-0 z-50 bg-forest border-b border-white-10 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <a href="lihat_destinations.php" class="flex gap-3 shrink-0">
-        <div class="leading-none">
-          <span class="block font-serif text-xl font-semibold text-white">Wanderly</span>
-          <span class="block text-[9px] font-semibold tracking-[0.22em] text-lime uppercase mt-1">Hapus Destinasi</span>
+<body class="halaman-form">
+  <header class="kepala-form">
+    <div class="bar-form">
+      <a href="lihat_destinations.php" class="merek-link">
+        <div class="merek-teks">
+          <span class="merek-nama">Wanderly</span>
+          <span class="merek-tag">Hapus Destinasi</span>
         </div>
       </a>
       <a href="lihat_destinasi.php" class="tombol-alt">&larr; Kembali</a>
     </div>
   </header>
 
-  <main class="max-w-2xl mx-auto px-4 sm:px-6 py-12">
-    <div class="bg-white border border-subtle rounded-xl p-6 sm:p-8 shadow-sm">
+  <main class="wadah-hapus">
+    <div class="kartu-form kartu-hapus">
       <?php if (!$wisata): ?>
-        <h1 class="font-serif text-2xl font-semibold text-ink mb-2">Destinasi tidak ditemukan</h1>
-        <p class="text-sm text-muted mb-6">Pastikan koneksi database aktif dan ID destinasi valid.</p>
-        <a href="lihat_destinasi.php" class="tombol-utama">Kembali ke Daftar</a>
+        <h1 class="judul-form-kecil">Destinasi tidak ditemukan</h1>
+        <p class="teks-bantu">Pastikan koneksi database aktif dan ID destinasi valid.</p>
+        <a href="lihat_destinasi.php" class="tombol-simpan">Kembali ke daftar</a>
       <?php else: ?>
-        <p class="text-xs font-semibold tracking-[0.2em] text-red-500 uppercase mb-1">KONFIRMASI HAPUS</p>
-        <h1 class="font-serif text-3xl font-semibold text-ink mb-4">Hapus Destinasi Ini?</h1>
+        <p class="label-hapus">KONFIRMASI PENGHAPUSAN</p>
+        <h1 class="judul-form">Hapus destinasi ini?</h1>
 
         <?php if ($galat !== ''): ?>
-          <div class="mb-4 p-4 rounded-lg bg-sage border border-subtle text-sm font-semibold text-red-500">
+          <div class="pesan-galat">
             <?= htmlspecialchars($galat) ?>
           </div>
         <?php endif; ?>
 
-        <div class="p-4 rounded-lg bg-sage-light border border-subtle mb-6 space-y-1">
-          <p class="text-sm font-semibold text-ink"><?= htmlspecialchars($wisata['nama_wisata']) ?></p>
-          <p class="text-xs text-muted"><?= htmlspecialchars($wisata['kategori']) ?> &bull; <?= htmlspecialchars($wisata['lokasi'] ?? '-') ?></p>
+        <div class="ringkasan-hapus">
+          <p class="nama-hapus"><?= htmlspecialchars($wisata['nama_wisata']) ?></p>
+          <p class="info-hapus"><?= htmlspecialchars($wisata['kategori']) ?> &bull; <?= htmlspecialchars($wisata['lokasi'] ?? '-') ?></p>
         </div>
 
-        <form method="POST" class="flex items-center gap-3">
+        <form method="POST" class="aksi-form">
           <input type="hidden" name="id_wisata" value="<?= (int) $wisata['id_wisata'] ?>" />
-          <button type="submit" class="px-6 py-3 rounded-full bg-forest text-lime text-sm font-semibold">Ya, Hapus Destinasi</button>
-          <a href="lihat_destinations.php" class="px-6 py-3 rounded-full border border-subtle text-sm font-semibold text-ink">Batal</a>
+          <button type="submit" class="tombol-hapus-data">Ya, hapus destinasi</button>
+          <a href="lihat_destinations.php" class="tombol-batal">Batal</a>
         </form>
       <?php endif; ?>
     </div>

@@ -141,8 +141,8 @@ function tampilkanDetail(idWisata) {
   labelDetail.textContent = wisata.kategori;
   aturTampil(nilaiDetail, false);
   judulDetail.textContent = wisata.nama;
-  ketDetail.textContent = wisata.deskripsi || "Deskripsi belum tersedia.";
-  lokasiDetail.textContent = wisata.lokasi || "Lokasi belum tersedia.";
+  ketDetail.textContent = wisata.deskripsi || "Deskripsi belum ditambahkan.";
+  lokasiDetail.textContent = wisata.lokasi || "Lokasi belum ditambahkan.";
   aturTampil(catatanLokasi, false);
 
   if (wisata.jamBuka && wisata.jamTutup) {
@@ -150,7 +150,7 @@ function tampilkanDetail(idWisata) {
   } else if (wisata.jamBuka) {
     jamBukaDetail.textContent = wisata.jamBuka;
   } else {
-    jamBukaDetail.textContent = "Jam operasional belum tersedia.";
+    jamBukaDetail.textContent = "Jam kunjungan belum ditambahkan.";
   }
   aturTampil(catatanJam, false);
 
@@ -208,7 +208,7 @@ function tampilkanTiket(wisata) {
   if (wisata.tiket.length === 0) {
     pilihTiket.disabled = true;
     jumlahTiket.disabled = true;
-    daftarTiket.innerHTML = '<p class="text-sm text-muted">Belum ada tiket untuk wisata ini.</p>';
+    daftarTiket.innerHTML = '<p class="text-sm text-muted">Belum ada tiket untuk destinasi ini.</p>';
     hitungTotal();
     return;
   }
@@ -228,7 +228,7 @@ function tampilkanTiket(wisata) {
     }
     pilihTiket.add(opsi);
 
-    const statusKuota = t.kuota > 0 ? "Kuota tersedia: " + t.kuota : "Tiket habis";
+    const statusKuota = t.kuota > 0 ? "Kuota tersisa: " + t.kuota : "Tiket habis";
     const atributDisabled = t.kuota === 0 ? " disabled" : "";
 
     html += '<button type="button" data-ticket-id="' + t.id + '"' + atributDisabled + ' class="opsi-tiket w-full text-left flex items-center justify-between gap-4 p-4 rounded-md border border-soft hover:border-forest bg-sage-light transition">';
@@ -278,7 +278,7 @@ function tampilkanDaftarWisata() {
     const ketKosong = dataKosong.querySelector("p:nth-child(2)");
     if (daftarWisata.length === 0) {
       judulKosong.textContent = "Belum ada wisata aktif";
-      ketKosong.textContent = "Tambahkan wisata berstatus aktif melalui pengelolaan data.";
+      ketKosong.textContent = "Tambahkan destinasi melalui halaman pengelolaan.";
     } else {
       judulKosong.textContent = "Wisata tidak ditemukan";
       ketKosong.textContent = "Ubah pencarian atau filter.";
@@ -293,7 +293,7 @@ function tampilkanDaftarWisata() {
     const disukai = daftarFavorit.has(w.id);
     const isiHati = disukai ? "currentColor" : "none";
     const foto = w.foto ? '<img src="' + escapeHtml(w.foto) + '" alt="Pemandangan ' + escapeHtml(w.nama) + '" loading="lazy" class="foto-wisata" />' : "";
-    const subjudul = w.lokasi || w.deskripsi || "Informasi lokasi belum tersedia.";
+    const subjudul = w.lokasi || w.deskripsi || "Lokasi belum ditambahkan.";
 
     html += '<article class="kartu-wisata">';
     html += '<a href="#detail-wisata" data-open="' + w.id + '" class="tautan-wisata">';
@@ -340,7 +340,7 @@ function hitungTotal() {
     jumlahTiket.setCustomValidity("");
     totalHarga.textContent = formatRupiah(tiket.price * jumlah);
   } else {
-    jumlahTiket.setCustomValidity("Jumlah tiket harus antara 1 dan " + tiket.kuota + ".");
+    jumlahTiket.setCustomValidity("Masukkan jumlah 1 sampai " + tiket.kuota + ".");
     totalHarga.textContent = formatRupiah(0);
   }
 }
@@ -559,7 +559,7 @@ formPesan.addEventListener("submit", function (event) {
 
   statusDialog.textContent = "RINGKASAN PESANAN";
   judulDialog.textContent = "Periksa pesanan Anda";
-  ketDialog.textContent = "Pesanan hanya disimpan di perangkat ini. Tidak ada pembayaran yang diproses.";
+  ketDialog.textContent = "Pesanan disimpan di perangkat ini. Belum ada pembayaran.";
   aturTampil(tombolKonfirmasi, true);
   tombolTutupDialog.textContent = "Tutup";
   bukaDialog(dialogPesan, tombolKonfirmasi);
@@ -572,12 +572,12 @@ tombolKonfirmasi.addEventListener("click", function () {
   try {
     localStorage.setItem("wanderly-reservation", JSON.stringify(pesananTerakhir));
   } catch (error) {
-    ketDialog.textContent = "Pesanan tidak dapat disimpan di browser ini.";
+    ketDialog.textContent = "Pesanan tidak bisa disimpan di browser ini.";
     return;
   }
   statusDialog.textContent = "PESANAN TERSIMPAN";
   judulDialog.textContent = "Pesanan Anda tersimpan";
-  ketDialog.textContent = "Ringkasan pesanan tersimpan di perangkat ini.";
+  ketDialog.textContent = "Ringkasan pesanan sudah disimpan di perangkat ini.";
   aturTampil(tombolKonfirmasi, false);
   tombolTutupDialog.textContent = "Selesai";
   tombolTutupDialog.focus();
@@ -682,7 +682,7 @@ document.getElementById("form-ide").addEventListener("submit", function (event) 
   try {
     localStorage.setItem("wanderly-newsletter-email", inputSurel.value.trim());
   } catch (error) {
-    pesanIde.textContent = "Alamat email tidak dapat disimpan di browser ini.";
+    pesanIde.textContent = "Alamat email tidak bisa disimpan di browser ini.";
     return;
   }
   pesanIde.textContent = "Alamat email tersimpan di perangkat ini. Tidak ada email yang dikirim.";
