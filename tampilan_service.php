@@ -1,405 +1,241 @@
-<<<<<<< HEAD
-=======
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wanderly Travel & Tours</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service &amp; Booking Tiket</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
 
+    
+  </style>
+</head>
 <body>
 
-    <!-- HEADER -->
-    <header>
-        <h1>Wanderly</h1>
-        <p>TRAVEL & TOURS</p>
+<!-- HERO & NAVBAR -->
+<header class="hero">
 
-        <!-- NAVIGASI -->
-        <nav>
-            <a href="#home">Home</a> |
-            <a href="#destinations">Destinations</a> |
-            <a href="#about">About</a> |
-            <a href="#services">Services</a> |
-            <a href="#packages">Packages</a> |
-            <a href="#blog">Blog</a> |
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
+    <nav class="navbar">
+        <ul class="menu">
+            <li><a href="beranda.php">Beranda</a></li>
+            <li><a href="destinasi.php">Destinasi</a></li>
+            <li><a href="service.php" class="aktif">Layanan</a></li>
+            <li><a href="about_us.php">Tentang Kami</a></li>
+        </ul>
 
-    <main>
+        <a href="login.php" class="tombol-utama">Login</a>
+    </nav>
 
-        <!-- HOME -->
-        <section id="home">
-            <p>EXPLORE - DISCOVER - EXPERIENCE</p>
+    <div class="kontainer">
 
-            <h2>Your Next Adventure Awaits</h2>
+        <div class="teks-hero">
+            <span class="label-kecil">JELAJAHI • TEMUKAN • ALAMI</span>
+            <h1 class="judul-hero">
+                <span class="miring-hijau">Destinasi Pilihan</span>
+                di Indonesia
+            </h1>
+            <a href="destinasi.php" class="tombol-utama">
+                Cari Destinasi Wisata
+            </a>
+        </div>
+    </div>
+</header>
 
-            <p>
-                From breathtaking landscapes to vibrant cultures,
-                we create unforgettable travel experiences just for you.
-            </p>
+<!-- Bagian Pemesanan -->
+<main>
+    <section id="pemesanan" class="bagian-pemesanan">
+        <div class="kontainer">
+            <div class="wadah-pemesanan">
 
-            <a href="#destinations">Explore Destinations</a>
+                <!-- Kolom Kiri: Daftar Tiket -->
+                <div class="kartu-pemesanan">
+                    <span class="label-kecil">Langkah 1 - PEMESANAN TIKET</span>
+                    <h2 class="judul-kartu">Pilih Destinasi &amp; Jenis Tiket</h2>
 
-            <figure>
-                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=800"
-                     alt="Pemandangan alam">
-                <figcaption>Travel More, Worry Less</figcaption>
-            </figure>
-        </section>
+                    <div class="baris-dua">
+                        <div>
+                            <label for="" class="label">Destinasi / Objek Wisata</label>
+                            <select name="" id="" class="kotak-input">
+                                <option value="bali">Bali, Indonesia</option>
+                                <option value="bajo">Labuan Bajo, Indonesia</option>
+                                <option value="borobudur">Borobudur, Indonesia</option>
+                                <option value="sewu">Lawang Sewu, Indonesia</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="" class="label">Tanggal Kunjungan</label>
+                            <input type="date" class="kotak-input">
+                        </div>
+                    </div>
 
-        <hr>
+                    <label for="" class="label">Pilih Jenis Tiket</label>
+                    <div class="daftar-tiket">
 
-        <!-- DESTINATIONS -->
-        <section id="destinations">
-            <p>TOP DESTINATIONS</p>
+                        <div class="item-tiket">
+                            <div>
+                                <div class="nama-tiket">Tiket Dewasa</div>
+                                <div class="info-tiket">Akses Penuh &amp; shuttle - Rp 35.000</div>
+                            </div>
+                            <div class="atur-jumlah">
+                                <button type="button" class="tombol-angka">-</button>
+                                <span class="angka-jumlah">0</span>
+                                <button type="button" class="tombol-angka">+</button>
+                            </div>
+                        </div>
 
-            <h2>Hidden Gems Around the World</h2>
+                        <div class="item-tiket">
+                            <div>
+                                <div class="nama-tiket">Tiket Anak / Pelajar</div>
+                                <div class="info-tiket">Usia 4-12 tahun - Rp 20.000</div>
+                            </div>
+                            <div class="atur-jumlah">
+                                <button type="button" class="tombol-angka">-</button>
+                                <span class="angka-jumlah">0</span>
+                                <button type="button" class="tombol-angka">+</button>
+                            </div>
+                        </div>
 
-            <p>
-                From tropical beaches to historic cities,
-                discover extraordinary places that will leave you inspired.
-            </p>
+                        <div class="item-tiket">
+                            <div>
+                                <div class="nama-tiket">Paket VIP Fast-Track</div>
+                                <div class="info-tiket">Pemandu pribadi &amp; lounge - Rp 85.000</div>
+                            </div>
+                            <div class="atur-jumlah">
+                                <button type="button" class="tombol-angka">-</button>
+                                <span class="angka-jumlah">0</span>
+                                <button type="button" class="tombol-angka">+</button>
+                            </div>
+                        </div>
 
-            <article>
-                <h3>Bali, Indonesia</h3>
-                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400"
-                     alt="Bali">
-                <p>Beaches, Culture, Adventure</p>
-                <a href="#pemesanan">View Destination</a>
-            </article>
+                        <div class="item-tiket">
+                            <div>
+                                <div class="nama-tiket">Paket Keluarga (2 Dewasa + 2 Anak)</div>
+                                <div class="info-tiket">Termasuk shuttle &amp; sesi foto - Rp 95.000</div>
+                            </div>
+                            <div class="atur-jumlah">
+                                <button type="button" class="tombol-angka">-</button>
+                                <span class="angka-jumlah">0</span>
+                                <button type="button" class="tombol-angka">+</button>
+                            </div>
+                        </div>
 
-            <article>
-                <h3>Costa Rica</h3>
-                <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=400"
-                     alt="Costa Rica">
-                <p>Nature, Wildlife, Adventure</p>
-                <a href="#pemesanan">View Destination</a>
-            </article>
+                    </div><!-- /daftar-tiket -->
+                </div><!-- /kartu-pemesanan (kiri) -->
 
-            <article>
-                <h3>Machu Picchu, Peru</h3>
-                <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?w=400"
-                     alt="Machu Picchu">
-                <p>History, Culture, Adventure</p>
-                <a href="#pemesanan">View Destination</a>
-            </article>
+                <!-- Kolom Kanan: Checkout -->
+                <div class="kartu-pemesanan">
+                    <span class="label-kecil">LANGKAH 2 - PEMBAYARAN TIKET</span>
+                    <h2 class="judul-kartu">Checkout &amp; Pembayaran</h2>
 
-            <article>
-                <h3>Bora Bora</h3>
-                <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=400"
-                     alt="Bora Bora">
-                <p>Luxury, Relaxation, Romance</p>
-                <a href="#pemesanan">View Destination</a>
-            </article>
+                    <div class="jarak-bawah">
+                        <label for="nama" class="label">Nama Pemesan</label>
+                        <input type="text" class="kotak-input" id="nama">
+                    </div>
 
-            <p>
-                <a href="#destinations">View All Destinations</a>
-            </p>
-        </section>
+                    <div class="jarak-bawah">
+                        <label for="email" class="label">Email Pengiriman E-Tiket</label>
+                        <input type="email" class="kotak-input" id="email">
+                    </div>
 
-        <hr>
+                    <label for="metode" class="label">Metode Pembayaran</label>
+                    <div class="pilihan-bayar">
+                        <button type="button" class="tombol-bayar aktif">Kartu</button>
+                        <button type="button" class="tombol-bayar">E-Wallet</button>
+                        <button type="button" class="tombol-bayar">Transfer</button>
+                    </div>
 
-        <!-- PACKAGES -->
-        <section id="packages">
-            <p>PLAN YOUR TRIP</p>
+                    <div class="ringkasan">
+                        <div class="baris-ringkasan">
+                            <span>3 Tiket Dipilih</span>
+                            <span>Rp 90.000</span>
+                        </div>
 
-            <h2>Take the Trip</h2>
+                        <div class="baris-ringkasan">
+                            <span>Biaya Platform &amp; Konservasi</span>
+                            <span>Rp 5.000</span>
+                        </div>
 
-            <h3>You've Always Dreamed Of</h3>
+                        <div class="baris-ringkasan">
+                            <span>Total Pembayaran</span>
+                            <span class="total-harga">Rp 95.000</span>
+                        </div>
 
-            <p>
-                Whether you're seeking adventure, relaxation,
-                or cultural experiences, we have the perfect journey for you.
-            </p>
+                        <button type="button" class="tombol-penuh">Bayar &amp; Terbitkan E-Tiket</button>
+                    </div>
+                </div><!-- /kartu-pemesanan (kanan) -->
 
-            <article>
-                <h3>Adventure</h3>
-                <img src="https://images.unsplash.com/photo-1551632811-561732d1e306?w=400"
-                     alt="Adventure">
-                <p>Thrilling journeys for adrenaline seekers.</p>
-                <a href="#pemesanan">Choose Adventure</a>
-            </article>
-
-            <article>
-                <h3>Relaxation</h3>
-                <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=400"
-                     alt="Relaxation">
-                <p>Beach escapes and peaceful getaways.</p>
-                <a href="#pemesanan">Choose Relaxation</a>
-            </article>
-
-            <article>
-                <h3>Culture</h3>
-                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400"
-                     alt="Culture">
-                <p>Immerse yourself in local traditions and heritage.</p>
-                <a href="#pemesanan">Choose Culture</a>
-            </article>
-        </section>
-
-        <hr>
-
-        <!-- PEMESANAN -->
-        <section id="pemesanan">
-            <h2>Plan Your Trip</h2>
-
-            <p>Silakan isi formulir untuk melakukan pemesanan perjalanan.</p>
-
-            <form action="#" method="post">
-
-                <label for="nama">Nama Lengkap:</label><br>
-                <input type="text" id="nama" name="nama" required>
-                <br><br>
-
-                <label for="email">Email:</label><br>
-                <input type="email" id="email" name="email" required>
-                <br><br>
-
-                <label for="destinasi">Pilih Destinasi:</label><br>
-                <select id="destinasi" name="destinasi">
-                    <option value="">-- Pilih Destinasi --</option>
-                    <option value="Bali">Bali</option>
-                    <option value="Costa Rica">Costa Rica</option>
-                    <option value="Machu Picchu">Machu Picchu</option>
-                    <option value="Bora Bora">Bora Bora</option>
-                </select>
-                <br><br>
-
-                <label for="tanggal">Tanggal Perjalanan:</label><br>
-                <input type="date" id="tanggal" name="tanggal">
-                <br><br>
-
-                <label for="jumlah">Jumlah Peserta:</label><br>
-                <input type="number" id="jumlah" name="jumlah" min="1">
-                <br><br>
-
-                <label for="pesan">Pesan Tambahan:</label><br>
-                <textarea id="pesan" name="pesan" rows="4"></textarea>
-                <br><br>
-
-                <button type="submit">Kirim Pemesanan</button>
-                <button type="reset">Reset</button>
-
-            </form>
-        </section>
-
-        <hr>
-
-        <!-- BLOG / NEWSLETTER -->
-        <section id="blog">
-            <h2>Get More Travel Inspiration</h2>
-
-            <p>
-                Subscribe to our newsletter for exclusive deals,
-                travel tips and more.
-            </p>
-
-            <form action="#" method="post">
-                <label for="newsletter">Your Email Address:</label>
-
-                <input type="email" id="newsletter"
-                       name="newsletter"
-                       placeholder="Masukkan email">
-
-                <button type="submit">Join Now</button>
-            </form>
-        </section>
-
-        <hr>
-
-        <!-- SERVICES -->
-<section id="services" class="layanan">
-    <h2>Layanan Kami</h2>
-
-    <article>
-        <h3>Perjalanan Terpercaya</h3>
-        <p>Perjalanan yang aman, terjamin, dan dapat diandalkan.</p>
-    </article>
-
-    <article>
-        <h3>harga Terbaik</h3>
-        <p>Sangat sepadan dengan uang yang Anda keluarkan.</p>
-    </article>
-
-    <article>
-        <h3>Panduan Ahli</h3>
-        <p>Pakar lokal, pengalaman nyata.</p>
-    </article>
-
-    <article>
-        <h3>Dukungan 24/7</h3>
-        <p>Kami ada di sini kapan pun Anda membutuhkan kami.</p>
-    </article>
-
-    <article>
-        <h3>Perjalanan Berkelanjutan</h3>
-        <p>Lebih baik untuk Anda, lebih baik untuk planet ini.</p>
-    </article>
+            </div><!-- /wadah-pemesanan -->
+        </div><!-- /kontainer -->
     </section>
 
-    <!-- Bagian Booking tiket dan checkout -->
-<section id="booking" class="form-grid">
-    <form action="" method="post" class="kotak-form">
-        <h2>Pilih Destinasi &amp; Tipe Tiket</h2>
+    <!-- Bagian Riwayat -->
+    <section class="bagian-riwayat">
+        <div class="kontainer">
+            <div class="kepala-riwayat">
+                <div>
+                    <span class="label-kecil">RIWAYAT ANDA</span>
+                    <h2 class="judul-putih">Riwayat Pemesanan &amp; E-Tiket</h2>
+                </div>
+                <p class="teks-kanan">
+                    Pantau tiket, status pembayaran, dan riwayat pemesanan wisata Anda secara sekilas
+                </p>
+            </div>
 
-        <label for="destinasi">Destinasi / Objek Wisata</label>
-        <select name="destinasi" id="destinasi">
-            <label for="">Destinasi/Objek Wisata</label>
-            <option value="pil">pilih Destinasi </option>
-            <option value="prmb">Candi Prambanan, Yogyakarta</option>
-            <option value="brb">Candi Borobudhur, Magelang</option>
-            <option value="dntb">Danau Toba, Sumatera Utara</option>
-            <option value="lwsw">Lawang Sewu, Semarang</option>
-        </select>
+            <table class="tabel">
+                <thead>
+                    <tr>
+                        <th>Kode Booking</th>
+                        <th>Destinasi</th>
+                        <th>Tanggal Kunjungan</th>
+                        <th>Jenis Tiket</th>
+                        <th>Total Bayar</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#W001</td>
+                        <td>Labuan Bajo, Indonesia</td>
+                        <td>2025-05-04</td>
+                        <td>Paket VIP</td>
+                        <td><strong>Rp 175.000</strong></td>
+                        <td><span class="status-selesai">Selesai</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
 
-        <label for="datanf">Tanggal Kedatangan</label>
-        <input type="date" name="datang" id="datang">
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="kontainer">
+        <div class="baris-footer">
+            <div>
+                <h4 class="judul-kolom">Created By</h4>
+                <ul class="daftar-footer">
+                    <li>Politeknik Negeri Cilacap</li>
+                    <li>Diploma 3 Teknik Informatika</li>
+                    <li>Kelas TI 2B</li>
+                </ul>
+            </div>
 
-        <label for="pilihjenistiket">Pilih Beberapa Jenis Tiket</label>
-        <select name="pilijenistiket" id="pilijenistiket">
-            <label for="">Pilih Jenis Tiket</label>
-            <option value="plh">Pilih Jenis Tiket</option>
-            <option value="std">Standar</option>
-            <option value="pelajar">Khusus Pelajar</option>
-            <option value="vip">VIP</option>
-        </select>
+            <div>
+                <h4 class="judul-kolom">Kontak Kami</h4>
+                <ul class="daftar-footer">
+                    <li>+628765843</li>
+                    <li>kelompok9@gmail.com</li>
+                    <li>Kelompok 9, Cilacap</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="hak-cipta">
+        &copy; 2026 Kelompok 9 Cilacap
+    </div>
+</footer>
 
-        <label for="kurangtambah">Jumlah Tiket yang ingin dibeli</label>
-        <menu class="kurangtambah">
-            <button type="button" id="kurang">-</button>
-            <input type="number" id="kurangtambah" name="jumlah" value="1" min="0" max="99">
-            <button type="button" id="tambah">+</button>
-        </menu>
+<script src="js/script.js"></script>
 
-        <button type="submit" class="aksi">Pesan</button>
-
-    </form>
-
-    <form action="" method="post" class="kotak-form">
-        <h2>Checkout dan Pembayaran</h2>
-
-        <label for="wisatawan">Nama Wisatawan Utama</label>
-        <input type="text" name="wisatawan" id="wisatawan" placeholder="Masukkan nama anda">
-
-        <label for="email">Email Anda</label>
-        <input type="email" name="email" id="email" placeholder="Masukkan Email Valid"><br><br>
-
-        <fieldset class="metode-bayar">
-            <legend>Pilih Metode Pembayaran</legend>
-            <label for="">
-                <input type="radio" name="metode" value="kartu" checked>Kartu
-            </label>
-            <label for="">
-                <input type="radio" name="metode" value="ewallet">E-Wallet
-            </label>
-            <label for="">
-                <input type="radio" name="metode" value="transfer">Transfer
-            </label>
-            <label for="">
-                <input type="radio" name="metode" value="qris">QR
-            </label>
-        </fieldset>
-        <dl class="ringkasan-bayar">
-            <dt>Biaya Layanan</dt>
-            <dd>$5</dd>
-            <dt class="total-baris">Total Pembayaran</dt>
-            <dd class="total-baris">$40</dd>
-        </dl>
-
-        <button type="submit" class="aksi">Bayar &amp; Terbitkan E-Ticket</button>
-    </form>
-
-    <article class="kartu-qr">
-        <header>
-            <h3>Instant E-Ticket &amp; QR Pass</h3>
-            <span class="badge-qr">Valid for Mobile Scan</span>
-        </header>
-
-        <figure>
-            <img src="img/qrcode.svg" alt="QR Code E-Ticket">
-            <figcaption>WND-2026-8492</figcaption>
-        </figure>
-
-        <dl>
-            <dt>Destinasi</dt>
-            <dd>Candi Prambanan, Yogyakarta</dd>
-            <dt>Pengiriman</dt>
-            <dd>Instant Email &amp; WhatsApp</dd>
-        </dl>
-    </article>
-</section>
-
-
-
-        <hr>
-
-        <!-- ABOUT -->
-        <section id="about">
-            <h2>About Wanderly</h2>
-
-            <p>
-                Explore the world with us and create memories
-                that last a lifetime.
-            </p>
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer id="contact">
-
-        <h2>Wanderly</h2>
-        <p>TRAVEL & TOURS</p>
-
-        <p>
-            Explore the world with us and create memories
-            that last a lifetime.
-        </p>
-
-        <h3>Quick Links</h3>
-
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#destinations">Destinations</a></li>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#packages">Packages</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-
-        <h3>Popular Destinations</h3>
-
-        <ul>
-            <li>Bali</li>
-            <li>Paris</li>
-            <li>Santorini</li>
-            <li>Tokyo</li>
-            <li>New York</li>
-            <li>Maldives</li>
-        </ul>
-
-        <h3>Contact Us</h3>
-
-        <address>
-            <p>Phone: +1 (555) 123-4567</p>
-            <p>Email: hello@wanderly.com</p>
-            <p>Address: 123 Travel Lane, New York, NY 10001</p>
-        </address>
-
-        <p>
-            <a href="#pemesanan">Plan Your Trip</a>
-        </p>
-
-        <hr>
-
-        <p>&copy; 2025 Wanderly. All rights reserved.</p>
-
-    </footer>
-    <script src="js/script.js"></script>
 </body>
 </html>
->>>>>>> b29cc855a3036cb46da302183ea12dfa5e54a555

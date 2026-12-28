@@ -23,18 +23,6 @@ CREATE TABLE wisata (
     status ENUM('aktif', 'nonaktif') DEFAULT 'aktif'
 ) ENGINE=InnoDB;
 
-CREATE TABLE wisata (
-    id_wisata INT AUTO_INCREMENT PRIMARY KEY,
-    nama_wisata VARCHAR(150) NOT NULL,
-    kategori VARCHAR(100) NOT NULL,
-    lokasi TEXT,
-    deskripsi TEXT,
-    jam_buka TIME,
-    jam_tutup TIME,
-    foto VARCHAR(255),
-    status ENUM('aktif', 'nonaktif') DEFAULT 'aktif'
-) ENGINE=InnoDB;
-
 CREATE TABLE tiket (
     id_tiket INT AUTO_INCREMENT PRIMARY KEY,
     id_wisata INT NOT NULL,
