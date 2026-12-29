@@ -1,6 +1,7 @@
 <?php 
 session_start();
-if($_SERVER["REQUEST_METHOD"] !== "POST") {
+require_once "koneksi.php";
+if($_SERVER["REQUEST_METHOD"] !== "POST" || !isset($_POST["register"])) {
     header("Location: register.php");
     exit;
 }
