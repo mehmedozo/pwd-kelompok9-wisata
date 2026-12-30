@@ -1,50 +1,86 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <h2>Edit PHP</h2>
-    <p></p>
-</body>
-</html>
+<?php
+require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/koneksi.php';
+
+$id_user = (int) $_SESSION['id_user'];
+$id_pemesanan = (int) ($_GET['id'] ?? $_POST['id_pemesanan'] ?? 0);
+
+if ($id_pemesanan <= 0) {
+    header('Location: tampilan_service.php');
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $tgl_kunjungan = trim($_POST['tgl_kunjungan'] ?? '');
+    $metode = $_POST['metode_pembayaran'] ?? 'transfer';
+    $semua_metode = ['card', 'e-wallet', 'transfer'];
+
+    if ($tgl_kunjungan !== '' && in_array($metode, $semua_metode, true)) {
+        $stmt_update = mysqli_prepare(
+            $conn,
+            "UPDATE pemesanan SET tgl_kunjungan = ?, metode_pembayaran = ? WHERE id_pemesanan = ? AND id_user = ?"
+        );
+
+        mysqli_stmt_bind_param($stmt_update, 'ssii', $tgl_kunjungan, $metode, $id_pemesanan, $id_user);
+        mysqli_stmt_execute($stmt_update);
+        mysqli_stmt_close($stmt_update);
+
+        header('Location: tampilan_service.php?edit=sukses');
+        exit;
+    }
+}
+
+$stmt = mysqli_prepare(
+    $conn,
+    "SELECT id_pemesanan, tgl_kunjungan, metode_pembayaran, total_bayar, status
+     FROM pemesanan
+     WHERE id_pemesanan = ? AND id_user = ?
+     LIMIT 1"
+);
+mysqli_stmt_bind_param($stmt, 'ii', $id_pemesanan, $id_user);
+mysqli_stmt_execute($stmt);
+$res = mysqli_stmt_get_result($stmt);
+$data = mysqli_fetch_assoc($res);
+mysqli_stmt_close;
+
+if (!$data) {
+    header('Location: tampilan_service.php');
+    exit;
+}
+?>
 
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <title>Edit Data</title>
+    <meta charset="UTF-8">
+    <title>Edit Pemesanan</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <main class="wadah-form">
+        <h2>Edit Pemesanan Wisata (#W<?= str_pad((string) $data['id_pemesanan'], 3, '0', STR_PAD_LEFT) ?>)</h2>
 
-    <h2>Edit Pemesanan Wisata</h2>
+        <form action="edit_service.php" method="POST">
+            <input type="hidden" name="id_pemesanan" value="<?= (int) $data['id_pemesanan'] ?>">
 
-    <form action="#" method="POST">
+            <div class="kelompok-input">
+                <label for="tgl_kunjungan" class="label">Tanggal Kunjungan</label>
+                <input type="date" id="tgl_kunjungan" name="tgl_kunjungan" class="kotak-input" value="<?= htmlspecialchars($data['tgl_kunjungan'], ENT_QUOTES, 'UTF-8') ?>" required>
+            </div>
 
-        <label>Nama Pemesan</label><br>
-        <input type="text" name="nama" value="Rezon"><br><br>
+            <div class="kelompok-input">
+                <label for="metode_pembayaran" class="label">Metode Pembayaran</label>
+                <select id="metode_pembayaran" name="metode_pembayaran" class="kotak-input" required>
+                    <option value="card" <?= $data['metode_pembayaran'] === 'card' ? 'selected' : '' ?>>Kartu (Card)</option>
+                    <option value="e-wallet" <?= $data['metode_pembayaran'] === 'e-wallet' ? 'selected' : '' ?>>E-Wallet</option>
+                    <option value="transfer" <?= $data['metode_pembayaran'] === 'transfer' ? 'selected' : '' ?>>Transfer</option>
+                </select>
+            </div>
 
-        <label>Destinasi Wisata</label><br>
-        <select name="destinasi">
-            <option>Bali</option>
-            <option>Costa Rica</option>
-            <option>Bora Bora</option>
-        </select><br><br>
+            <button type="submit" class="tombol">Update Data</button>
+        </form>
 
-        <label>Tanggal Kunjungan</label><br>
-        <input type="date" name="tanggal"><br><br>
-
-        <label>Jumlah Tiket</label><br>
-        <input type="number" name="jumlah" value="2"><br><br>
-
-        <button type="submit">Update Data</button>
-
-    </form>
-
-    <br>
-    <a href="index.html">Kembali</a>
-
+        <a href="tampilan_service.php" class="tautan-kembali">Kembali</a>
+    </main>
 </body>
 </html>

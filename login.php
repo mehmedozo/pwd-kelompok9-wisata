@@ -1,16 +1,24 @@
+<?php
+session_start();
+if (!empty($_SESSION['id_user'])) {
+    header('Location: tampilan_service.php');
+    exit;
+}
+
+$error = $_GET['error'] ?? '';
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <main class="kartu">
-
     <section class="kiri">
-
         <div class="teks-bawah">
             <span class="label-kecil">SELAMAT DATANG</span>
             <h2 class="judul-sambutan">
@@ -23,12 +31,17 @@
         <div class="form">
             <h1 class="judul-login">Login</h1>
             <p class="subjudul">Masukkan Username dan Password Kamu</p>
+            <?php if ($error === 'empty'): ?>
+                <p class="pesan-error">Username dan password wajib diisi.</p>
+            <?php elseif ($error === 'invalid'): ?>
+                <p class="pesan-error">Username dan password salah.</p>
+            <?php endif; ?>
 
             <form action="proses_login.php" method="post">
                 <!-- Username -->
                 <div class="kelompok-input">
                     <label for="username" class="label">Username</label>
-                    <input type="text" id="username" class="kotak-input" placeholder="Masukkan Username Kamu">
+                    <input type="text" id="username" class="kotak-input" placeholder="Masukkan Username Kamu" required>
                 </div>
 
                 <!-- Password-->
