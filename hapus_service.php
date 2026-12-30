@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/beranda.php';
 require_once __DIR__ . '/koneksi.php';
 
 $id_user = (int) $_SESSION['id_user'];
