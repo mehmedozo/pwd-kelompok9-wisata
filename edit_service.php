@@ -1,9 +1,22 @@
-<?php
-require_once __DIR__ . '/beranda.php';
-require_once __DIR__ . '/koneksi.php';
+<?php 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
-$id_user = (int) $_SESSION['id_user'];
+$id_user = (int) ($_SESSION['user_id'] ?? $_SESSION['id_user'] ?? 0);
+if ($id_user <= 0) {
+    header('Location: login.php');
+    exit;
+}
+
+require_once __DIR__ . '/koneksi.php';
+$db = $koneksi ?? $conn ?? null;
+if (!$db) {
+    die('Koneksi database tidak ditemukan.');
+}
+
 $id_pemesanan = (int) ($_GET['id'] ?? $_POST['id_pemesanan'] ?? 0);
+$error_msg = '';
 
 if ($id_pemesanan <= 0) {
     header('Location: tampilan_service.php');
@@ -41,7 +54,7 @@ mysqli_stmt_bind_param($stmt, 'ii', $id_pemesanan, $id_user);
 mysqli_stmt_execute($stmt);
 $res = mysqli_stmt_get_result($stmt);
 $data = mysqli_fetch_assoc($res);
-mysqli_stmt_close;
+mysqli_stmt_close($stmt);
 
 if (!$data) {
     header('Location: tampilan_service.php');

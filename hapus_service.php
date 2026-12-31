@@ -1,10 +1,21 @@
 <?php
-require_once __DIR__ . '/beranda.php';
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+$id_user = (int) ($_SESSION['user_id'] ?? $_SESSION['id_user'] ?? 0);
+if ($id_user <= 0) {
+    header('Location: login.php');
+    exit;
+}
+
 require_once __DIR__ . '/koneksi.php';
+$db = $koneksi ?? $conn ?? null;
+if (!$db) {
+    die('Koneksi database tidak ditemukan.');
+}
 
-$id_user = (int) $_SESSION['id_user'];
 $id_pemesanan = (int) ($_GET['id'] ?? $_POST['id_pemesanan'] ?? 0);
-
 if ($id_pemesanan <= 0) {
     header('Location: tampilan_service.php');
     exit;
@@ -63,22 +74,21 @@ if (!$data) {
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <main class="wadah-form">
+        <h2>Hapus Data Pemesanan</h2>
+        <p>Apakah Anda yakin ingin menghapus data ini?</p>
+        <p>Kode Booking: #W<?= str_pad((string) $data['id_pemesanan'], 3, '0', STR_PAD_LEFT) ?></p>
+        <p>Nama Pemesan: <?= htmlspecialchars($data['nama'], ENT_QUOTES, 'UTF-8') ?></p>
+        <p>Tanggal Kunjungan: <?= htmlspecialchars($data['tgl_kunjungan'], ENT_QUOTES, 'UTF-8') ?></p>
+        <p>Total Bayar: Rp <?= number_format((float) $data['total_bayar'], 0, ',', '.') ?></p>
 
-    <h2>Hapus Data Pemesanan</h2>
+        <form action="hapus_service.php" method="post">
+            <input type="hidden" name="id_pemesanan" value="<?= (int) $data['id_pemesanan'] ?>">
+            <button type="submit" class="tombol">Ya, Hapus Data</button>
+        </form>
 
-    <p>Apakah Anda yakin ingin menghapus data ini?</p>
-
-    <p>Nama Pemesan: Rezon</p>
-    <p>Destinasi: Bali</p>
-
-    <form action="#" method="POST">
-
-        <button type="submit">Ya, Hapus Data</button>
-
-    </form>
-
-    <br>
-    <a href="index.html">Batal</a>
-
+        <a href="tampilan_service.php" class="tautan-kembali">Batal</a>
+    </main>
+    
 </body>
 </html>

@@ -1,8 +1,21 @@
-<?php
-require_once __DIR__ . '/beranda.php';
-require_once __DIR__ . '/koneksi.php';
 
-$id_user = (int) $_SESSION['id_user'];
+<?php 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+$id_user = (int) ($_SESSION['user_id'] ?? $_SESSION['id_user'] ?? 0);
+if ($id_user <= 0) {
+    header('Location: login.php');
+    exit;
+}
+
+require_once __DIR__ . '/koneksi.php';
+$db = $koneksi ?? $conn ?? null;
+if (!$db) {
+    die('Koneksi database tidak ditemukan.');
+}
+
 $nama_user = $_SESSION['nama'] ?? '';
 $email_user = $_SESSION['email'] ?? '';
 
@@ -47,7 +60,8 @@ $stmt_riwayat = mysqli_prepare(
 mysqli_stmt_bind_param($stmt_riwayat, 'i', $id_user);
 mysqli_stmt_execute($stmt_riwayat);
 $riwayat = mysqli_stmt_get_result($stmt_riwayat);
-?>
+
+?> 
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -138,10 +152,10 @@ $riwayat = mysqli_stmt_get_result($stmt_riwayat);
                                             type="number"
                                             name="jumlah[<?= (int) $t['id_tiket'] ?>]"
                                             class="kotak-input input-jumlah"
+                                            data-harga="<?= (float) $t['harga'] ?>"
                                             min="0"
                                             max="<?= (int) $t['kuota'] ?>"
-                                            value="0"
-                                        >
+                                            value="0">
                                     </div>
                                 </div>
                             <?php endforeach; ?>

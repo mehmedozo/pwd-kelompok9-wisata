@@ -1,11 +1,15 @@
 <?php
-session_start();
-if (!empty($_SESSION['id_user'])) {
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+if (!empty($_SESSION['user_id']) || !empty($_SESSION['id_user'])) {
     header('Location: tampilan_service.php');
     exit;
 }
 
-$error = $_GET['error'] ?? '';
+$login_error = $_SESSION['login_error'] ?? '';
+unset($_SESSION['login_error']);
 ?>
 
 <!DOCTYPE html>
