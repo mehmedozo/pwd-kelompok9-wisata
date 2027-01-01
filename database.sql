@@ -30,7 +30,11 @@ CREATE TABLE wisata (
     is_populer BOOLEAN DEFAULT FALSE,
     urutan INT DEFAULT 0,
     status ENUM('aktif', 'nonaktif') DEFAULT 'aktif'
+<<<<<<< HEAD
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+=======
+) ENGINE=InnoDB;
+>>>>>>> b40b13b3d9c82b7e828dfb3c808676a8d56ec856
 
 CREATE TABLE tiket (
     id_tiket INT AUTO_INCREMENT PRIMARY KEY,
